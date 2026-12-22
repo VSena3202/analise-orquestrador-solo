@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat com LLM</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title">Chats</h2>
+
+      <form id="new-chat-form" class="new-chat-form">
+        <label for="new-chat-title">Título do novo chat</label>
+        <div class="row">
+          <input id="new-chat-title" type="text" autocomplete="off" placeholder="Ex.: Ideias para o TCC">
+          <button type="submit">Criar</button>
+        </div>
+      </form>
+
+      <p id="list-empty" class="muted" hidden>Nenhum chat ainda. Crie o primeiro acima.</p>
+      <ul id="chat-list" class="chat-list" aria-label="Lista de chats"></ul>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <h1 id="chat-title" tabindex="-1">Selecione um chat</h1>
+      </header>
+
+      <p id="error" class="error" role="alert" hidden></p>
+      <p id="empty-state" class="empty-state"></p>
+
+      <section id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Mensagens" hidden></section>
+
+      <form id="composer" class="composer">
+        <label for="message-input" class="sr-only">Sua mensagem</label>
+        <textarea id="message-input" rows="3" aria-describedby="counter composer-hint"></textarea>
+        <div class="composer-footer">
+          <span id="counter" class="counter">0 / 4000</span>
+          <span id="composer-hint" class="hint">Enter envia. Shift+Enter quebra a linha.</span>
+          <button id="send-btn" type="submit" disabled>Enviar</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

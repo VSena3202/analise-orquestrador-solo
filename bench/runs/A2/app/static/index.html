@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat LLM</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside>
+    <form id="new-chat">
+      <input id="title" placeholder="Título do novo chat" aria-label="Título do novo chat" autocomplete="off">
+      <button>Criar</button>
+    </form>
+    <ul id="chats" aria-label="Chats"></ul>
+  </aside>
+  <main>
+    <h1 id="chat-title">Crie ou abra um chat</h1>
+    <div id="messages" aria-live="polite"></div>
+    <p id="notice" role="alert" hidden></p>
+    <form id="composer" hidden>
+      <textarea id="content" rows="3" placeholder="Mensagem (Enter envia, Shift+Enter quebra a linha)" aria-label="Mensagem"></textarea>
+      <div>
+        <span id="counter"></span>
+        <button id="send">Enviar</button>
+      </div>
+    </form>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

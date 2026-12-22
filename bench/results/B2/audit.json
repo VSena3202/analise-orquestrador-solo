@@ -1,0 +1,45 @@
+{
+  "tools": {
+    "(False, 'Bash')": 7,
+    "(False, 'Agent')": 4,
+    "(True, 'Bash')": 14,
+    "(True, 'Write')": 4,
+    "(False, 'Read')": 8,
+    "(True, 'Read')": 4,
+    "(True, 'Edit')": 6
+  },
+  "models": {
+    "(False, 'claude-opus-5-6')": 30,
+    "(True, 'claude-sonnet-5-6')": 26,
+    "(True, 'claude-haiku-5-5')": 22
+  },
+  "delegates": [
+    [
+      20,
+      "sonnet-dev",
+      null
+    ],
+    [
+      27,
+      "haiku-dev",
+      null
+    ],
+    [
+      90,
+      "haiku-dev",
+      null
+    ],
+    [
+      194,
+      "sonnet-dev",
+      null
+    ]
+  ],
+  "review": [
+    2,
+    145,
+    158,
+    159
+  ],
+  "external": []
+}

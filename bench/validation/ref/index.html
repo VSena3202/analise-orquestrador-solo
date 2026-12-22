@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><input id=t placeholder="Title"><button id=c>Create</button><div id=l></div><pre id=m></pre><input id=q placeholder="Message"><button id=s>Send</button><button id=d>Delete</button>
+<script>
+let id; const api=(p='',obj,method='POST')=>fetch('/api/chats'+p,obj?{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}:{})
+async function list(){l.replaceChildren();for(let a of await (await api()).json()){let b=document.createElement('button');b.textContent=a.title;b.onclick=async()=>{id=a.id;m.textContent=(await (await api('/'+id)).json()).messages.map(x=>x.content).join('\n')};l.append(b)}}
+c.onclick=async()=>{id=(await (await api('',{title:t.value})).json()).id;m.textContent='';await list()}
+d.onclick=async()=>{await api('/'+id,{},'DELETE');m.textContent='';await list()}
+s.onclick=async()=>{m.textContent+=q.value+'\n';let r=await api('/'+id+'/messages',{content:q.value}),buf='';for await(let v of r.body.pipeThrough(new TextDecoderStream())){buf+=v;let lines=buf.split('\n');buf=lines.pop();for(let line of lines)if(line.startsWith('data:'))m.textContent+=JSON.parse(line.slice(5)).delta||''}}
+list()
+</script>

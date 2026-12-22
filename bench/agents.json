@@ -1,0 +1,22 @@
+{
+  "gerente": {
+    "description": "Planeja, delega, revisa e valida",
+    "prompt": "",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "tools": ["Agent(sonnet-dev, haiku-dev)", "Read", "Bash"]
+  },
+  "sonnet-dev": {
+    "description": "Backend, banco, streaming, concorrência e correções difíceis",
+    "prompt": "Implemente somente o que foi pedido, respeitando TASK e o código existente. Rode as verificações e responda com arquivos alterados, resultado e pendências.",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "tools": ["Read", "Write", "Edit", "Bash"]
+  },
+  "haiku-dev": {
+    "description": "Interface, testes simples, configuração e ajustes mecânicos",
+    "prompt": "Implemente somente o que foi pedido, respeitando TASK e o código existente. Rode as verificações e responda com arquivos alterados, resultado e pendências.",
+    "model": "claude-haiku-5-5",
+    "tools": ["Read", "Write", "Edit", "Bash"]
+  }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat com LLM</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>Chats</h2>
+      <form id="new-chat-form" class="new-chat">
+        <label for="new-chat-title">Título do novo chat</label>
+        <div class="row">
+          <input id="new-chat-title" type="text" autocomplete="off" required>
+          <button type="submit">Criar</button>
+        </div>
+      </form>
+      <p id="list-status" class="status" aria-live="polite"></p>
+      <ul id="chat-list" class="chat-list"></ul>
+    </aside>
+
+    <main class="main">
+      <p id="empty-state" class="empty">Nenhum chat aberto. Crie um chat para começar.</p>
+      <div id="chat-view" class="chat-view" hidden>
+        <h1 id="chat-title"></h1>
+        <p id="status" class="status" aria-live="polite"></p>
+        <section id="messages" class="messages" aria-label="Mensagens"></section>
+        <form id="message-form" class="composer">
+          <label for="message-input" class="sr-only">Mensagem</label>
+          <textarea id="message-input" maxlength="4000" rows="2" placeholder="Enter envia, Shift+Enter quebra linha"></textarea>
+          <button type="submit" id="send-btn">Enviar</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "B1",
+  "cost": 1.3429498750000004,
+  "seconds": 864.0779999999977,
+  "limit": false,
+  "budget": 10,
+  "subtype": "success",
+  "models": {
+    "claude-opus-5-6": {
+      "costUSD": 0.6670326000000001,
+      "inputTokens": 24,
+      "outputTokens": 10892,
+      "cacheReadInputTokens": 312323,
+      "cacheCreationInputTokens": 48329
+    },
+    "claude-sonnet-5-6": {
+      "costUSD": 0.6383777,
+      "inputTokens": 32,
+      "outputTokens": 40642,
+      "cacheReadInputTokens": 373687,
+      "cacheCreationInputTokens": 77810
+    },
+    "claude-haiku-5-5": {
+      "costUSD": 0.037539575,
+      "inputTokens": 20,
+      "outputTokens": 53569,
+      "cacheReadInputTokens": 191795,
+      "cacheCreationInputTokens": 70681
+    }
+  }
+}

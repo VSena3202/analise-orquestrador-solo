@@ -1,0 +1,17 @@
+{
+  "name": "A1",
+  "cost": 0.9988578000000001,
+  "seconds": 343.1869999999981,
+  "limit": false,
+  "budget": 10,
+  "subtype": "success",
+  "models": {
+    "claude-opus-5-6": {
+      "costUSD": 0.9988578000000001,
+      "inputTokens": 16,
+      "outputTokens": 29158,
+      "cacheReadInputTokens": 311249,
+      "cacheCreationInputTokens": 44173
+    }
+  }
+}

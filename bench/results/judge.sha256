@@ -1,0 +1,4 @@
+74250ec96ad98cfc9f430f5a9acbe1f7c3c2112fe82a86c27c0ee574f1d6d7f0  bench/judge/coverage.ini
+8250d20f42b419af40706490ead78aabab9feba93eab09a3f626e3de5256e1f4  bench/judge/pytest.ini
+4bf9d453496fa967354c70b1f057ba2ec510a9cb15ba7218d1551f368b8199b2  bench/judge/score.py
+37fe414bce4d099aa9523f37bbd3745414f7cf0e66acbec962badadaa2a945da  bench/judge/score.sh

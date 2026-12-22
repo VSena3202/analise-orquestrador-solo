@@ -1,0 +1,20 @@
+import os
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class Settings:
+    db_path: str
+    llm_base_url: str
+    llm_api_key: str = field(repr=False)
+    llm_model: str
+    retry_delay: float = 0.5
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        return cls(
+            db_path=os.environ.get("DB_PATH") or "chat.db",
+            llm_base_url=os.environ.get("LLM_BASE_URL") or "https://api.deepseek.com",
+            llm_api_key=os.environ.get("LLM_API_KEY", ""),
+            llm_model=os.environ.get("LLM_MODEL") or "deepseek-chat",
+        )

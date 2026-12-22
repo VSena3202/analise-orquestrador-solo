@@ -1,0 +1,12 @@
+{
+  "tools": {
+    "(False, 'Bash')": 9,
+    "(False, 'Read')": 1
+  },
+  "models": {
+    "(False, 'claude-opus-5-6')": 24
+  },
+  "delegates": [],
+  "review": [],
+  "external": []
+}

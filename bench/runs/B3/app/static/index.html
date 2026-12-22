@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Chat com LLM</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Chats">
+      <h1 class="brand">Chat LLM</h1>
+
+      <form id="new-chat-form" class="new-chat-form" autocomplete="off">
+        <label for="new-chat-title" class="visually-hidden">Título do novo chat</label>
+        <input id="new-chat-title" type="text" placeholder="Título do novo chat">
+        <button type="submit" class="btn-primary">Criar</button>
+      </form>
+
+      <p id="chats-status" class="muted" role="status">Carregando chats…</p>
+      <ul id="chat-list" class="chat-list" aria-label="Lista de chats"></ul>
+    </aside>
+
+    <main class="main">
+      <div id="error-box" class="error" aria-live="assertive" hidden></div>
+
+      <section id="placeholder" class="placeholder">
+        <h2>Nenhum chat aberto</h2>
+        <p>Crie um chat na barra lateral ou escolha um da lista para começar.</p>
+      </section>
+
+      <section id="chat-view" class="chat-view" aria-label="Conversa" hidden>
+        <header class="chat-header">
+          <h2 id="chat-title"></h2>
+        </header>
+
+        <div id="messages" class="messages" aria-label="Mensagens"></div>
+
+        <form id="composer" class="composer">
+          <label for="message-input" class="visually-hidden">Mensagem</label>
+          <textarea id="message-input" maxlength="4000" rows="2" placeholder="Escreva uma mensagem…" aria-describedby="composer-hint" disabled></textarea>
+          <button id="send-btn" type="submit" class="btn-primary" disabled>Enviar</button>
+        </form>
+        <p id="composer-hint" class="hint">Enter envia · Shift+Enter quebra linha</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

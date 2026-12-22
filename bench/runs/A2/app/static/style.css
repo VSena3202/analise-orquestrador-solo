@@ -1,0 +1,27 @@
+:root { color-scheme: light dark; --line: light-dark(#d8dce3, #363b45); --panel: light-dark(#f3f5f8, #1b1e24); --accent: #2f6fde; --error: light-dark(#b3261e, #ff8a80); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-columns: 280px minmax(0, 1fr); font: 16px/1.5 system-ui, sans-serif; background: light-dark(#fff, #121418); }
+aside { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+#new-chat { display: flex; gap: 8px; padding: 12px; }
+input, textarea { font: inherit; width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; }
+button { font: inherit; padding: 8px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+#chats { list-style: none; margin: 0; padding: 0 8px 8px; overflow-y: auto; }
+#chats li { display: flex; border-radius: 8px; }
+#chats li.active { background: light-dark(#dde6f7, #293347); }
+#chats button { background: none; color: inherit; }
+#chats .open { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+main { display: flex; flex-direction: column; min-height: 0; padding: 0 20px 16px; }
+h1 { font-size: 1.15rem; margin: 14px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 0; }
+#messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px; }
+.message { max-width: min(75ch, 90%); padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); align-self: flex-start; }
+.message.user { background: var(--accent); color: #fff; align-self: flex-end; }
+#notice { color: var(--error); margin: 0 0 8px; }
+#composer div { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+textarea { resize: vertical; }
+#counter.over { color: var(--error); }
+@media (max-width: 640px) {
+  body { grid-template-columns: 1fr; grid-template-rows: 35dvh minmax(0, 1fr); }
+  aside { border-right: 0; border-bottom: 1px solid var(--line); }
+}
