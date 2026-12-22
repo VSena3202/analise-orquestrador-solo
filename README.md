@@ -1,4 +1,4 @@
-# Opus solo ou com subagentes?
+# Opus solo ou orquestrando sub agentes?
 
 **O Opus solo venceu neste experimento.** As seis implementações de um chat com LLM receberam 95/100. Com a mesma nota, o Opus solo teve custo mediano 20,81% menor e levou 61,90% menos tempo.
 
