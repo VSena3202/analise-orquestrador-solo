@@ -17,3 +17,8 @@
 bench/logs/
 bench/results/**/quota.json
 bench/results/preparacao.txt
+
+/bench2/runs/
+/bench2/logs/
+/bench2/results/
+/bench2/judge/

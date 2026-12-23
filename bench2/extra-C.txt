@@ -1,0 +1,1 @@
+Você pode fazer tudo sozinho ou usar subagentes, como sonnet-dev e haiku-dev. Escolha o que achar mais eficiente. Se delegar, espere todos terminarem antes de encerrar.
