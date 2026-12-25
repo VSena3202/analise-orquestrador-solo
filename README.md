@@ -1,11 +1,23 @@
-# Benchmark 2 · Gestão de produção
+# Benchmark 2 · Processamento de imagens em Nim
 
-Em uma API com oito módulos, quando compensa delegar? O Claude Code executa a [mesma tarefa](bench2/TASK.md) em três condições. O Opus 5.6 trabalha sozinho em A, gerencia Sonnet e Haiku em B e decide se delega em C.
+Quanto custa delegar uma tarefa de otimização de baixo nível e como isso afeta a eficiência do programa entregue? O Claude Code executa a [mesma tarefa](bench2/TASK.md) em três condições. O Opus 5.6 trabalha sozinho em A, gerencia Sonnet e Haiku em B e decide se delega em C.
 
-**Status** — Protocolo publicado. Avaliador e piloto pendentes.
+O [protocolo](agent.md) define a validação por pixel, a medição de instruções e pico de memória, o isolamento e os critérios de comparação. O novo piloto segue a ordem A1, B1, C1 com até 90 minutos e US$ 15 por rodada. Qualquer bloco seguinte depende de autorização.
 
-O [protocolo de execução](agent.md) define o isolamento, os 45 testes ocultos e a pontuação. O piloto segue a ordem A1, B1, C1, com até 90 minutos e US$ 15 por rodada. O próximo bloco depende de autorização.
+## Reprodução local do avaliador
 
-## Arquivo histórico
+A partir de `bench2/`, com Docker Linux amd64 e o binário local do Claude Code descrito em `docker/build.sh`, use os comandos abaixo. O avaliador funciona sem token. Os artefatos de execução ficam fora do Git.
 
-O [primeiro benchmark](https://github.com/VSena3202/analise-orquestrador-solo/tree/34897ca93f069ee96cfc8ec56310a9045187bdc3) avaliou outra tarefa. Os arquivos em [bench/](bench/) pertencem àquele experimento.
+```bash
+docker/build.sh
+sha256sum -c freeze.sha256
+mkdir -p results
+for i in 1 2 3; do
+  judge/score.sh judge/reference > "results/final-ref$i.json"
+done
+cmp results/final-ref1.json results/final-ref2.json
+cmp results/final-ref1.json results/final-ref3.json
+python3 -B judge/mutants.py
+```
+
+A tag local `benchmark-2` preserva o enunciado anterior de gestão de produção. O primeiro piloto ficou fora da comparação atual. A pasta `bench/` pertence ao experimento anterior ao Benchmark 2.
