@@ -15,6 +15,10 @@ for d in map(Path,('results-piloto1','results-piloto2','results')):
         subtotal+=sum(cost(line) for line in f.read_text().splitlines())
     print(d,subtotal)
     total+=subtotal
+for f in sorted(Path("interrupcoes").glob("*/results/*/metrics.json")):
+    amount=cost(f.read_text())
+    print(f, amount)
+    total+=amount
 print('USD',total,'saldo',150-total)
 if total+Decimal(sys.argv[1] if len(sys.argv)>1 else '0')>150:
     sys.exit('Orçamento insuficiente')
