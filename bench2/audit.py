@@ -45,4 +45,4 @@ for p in sorted(root.rglob('*')):
 stats['source_lines']=loc
 for path,data in [('metrics',stats),('delegations',delegations),('principal',review),('lines',files)]:
  (dst/(path+'.json')).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
-print(json.dumps({k:stats[k] for k in ('subtype','duration_ms','total_cost_usd','delegations','models','limite_atingido')}))
+print(name, "audit", stats["subtype"])

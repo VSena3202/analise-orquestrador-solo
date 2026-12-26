@@ -5,10 +5,11 @@ umask 077
 unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY
 name="${1:?}"
 [[ "$name" =~ ^[ABC]1$ ]]
+cmp freeze.sha256 results/freeze.sha256
 sha256sum --quiet -c results/freeze.sha256
 [[ "$(docker image inspect --format '{{.Id}}' bench2-nim)" == "$(cat results/participant.id)" ]]
 systemctl is-active --quiet cron
-crontab -l | grep -q vava-coletar.sh
+crontab -l | grep -q "^[^#].*vava-coletar.sh"
 awk '/MemAvailable/{exit $2<2441407}' /proc/meminfo
 test "$(df --output=avail -k . | tail -1)" -ge 10485760
 work="$PWD/runs/$name"

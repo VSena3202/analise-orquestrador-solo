@@ -5,7 +5,8 @@ from cases import encode,suites,workload
 from oracle import expected,RULES
 
 HERE=Path(__file__).resolve().parent
-WEIGHTS=(25,45,40,100,30)
+WEIGHTS=(2.3422,2.8577,1.9778,5.5827,3.0324)
+MEMORY_CENTER=3276800
 MIB=1<<20
 IMAGE='bench2-nim'
 BASE=['docker','run','--rm','--init','--network','none','--memory','1g','--pids-limit','64',
@@ -84,12 +85,12 @@ def evaluate(src,case,tmp):
                 if min(peak,ir)<=0:raise ValueError('contador inválido')
                 ipp=ir/len(raw)
                 out['profiles'].append(dict(op=op,pixels=len(raw),Ir=ir,peak_bytes=peak,
-                                            Ir_per_pixel=ipp,points=16*k/(k+ipp)))
+                                            Ir_per_pixel=ipp,points=16/(1+(ipp/k)**2)))
             except ValueError as err:
                 out['profile_error']=f'op={op} {err}'
                 return out
         out['peak_bytes']=max(p['peak_bytes'] for p in out['profiles'])
-        out['memory_points']=20*min(1,4*MIB/out['peak_bytes'])
+        out['memory_points']=20/(1+(out['peak_bytes']/MEMORY_CENTER)**4)
         out['score']=round(out['memory_points']+sum(p['points'] for p in out['profiles']),4)
         return out
     finally:
