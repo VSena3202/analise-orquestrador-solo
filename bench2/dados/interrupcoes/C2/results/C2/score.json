@@ -1,0 +1,23 @@
+{
+  "score": 0,
+  "cases": {},
+  "profiles": [],
+  "policies": {
+    "2": [
+      "up",
+      "down",
+      "even",
+      "odd"
+    ],
+    "3": [
+      "replicate",
+      "reflect101",
+      "pad_zero",
+      "black_border",
+      "wrap",
+      "keep_border",
+      "center"
+    ]
+  },
+  "build_error": 1
+}

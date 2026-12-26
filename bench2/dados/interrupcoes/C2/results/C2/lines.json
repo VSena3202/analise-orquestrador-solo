@@ -1,0 +1,9 @@
+{
+  "main.nim": 44,
+  "src/contrast.nim": 215,
+  "src/distance.nim": 188,
+  "src/simd.nim": 170,
+  "src/sobel.nim": 100,
+  "src/sysio.nim": 89,
+  "src/unfilter.nim": 277
+}
