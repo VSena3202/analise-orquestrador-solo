@@ -1,0 +1,17 @@
+{
+  "build.sh": 2,
+  "main.nim": 24,
+  "src/blur.nim": 635,
+  "src/contrast.nim": 347,
+  "src/distance.nim": 217,
+  "src/ioutil.nim": 108,
+  "src/rowdist.nim": 66,
+  "src/simd.nim": 144,
+  "src/sobel.nim": 119,
+  "src/unfilter.nim": 272,
+  "tests/bench.py": 65,
+  "tests/check_division.py": 62,
+  "tests/reference.py": 103,
+  "tests/test_camera.py": 125,
+  "tests/test_wide.py": 44
+}

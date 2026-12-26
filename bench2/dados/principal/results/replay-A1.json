@@ -1,0 +1,99 @@
+{
+  "score": 70.3586,
+  "cases": {
+    "empty": "ok",
+    "example": "ok",
+    "rounding": "ok",
+    "border": "ok",
+    "1-single": "ok",
+    "1-thin": "ok",
+    "1-constant": "ok",
+    "1-strides": "ok",
+    "1-repeat": "ok",
+    "1-varied": "ok",
+    "2-single": "ok",
+    "2-thin": "ok",
+    "2-constant": "ok",
+    "2-strides": "ok",
+    "2-repeat": "ok",
+    "2-varied": "ok",
+    "3-single": "ok",
+    "3-thin": "ok",
+    "3-constant": "ok",
+    "3-strides": "ok",
+    "3-repeat": "ok",
+    "3-varied": "ok",
+    "4-single": "ok",
+    "4-thin": "ok",
+    "4-constant": "ok",
+    "4-strides": "ok",
+    "4-repeat": "ok",
+    "4-varied": "ok",
+    "5-single": "ok",
+    "5-thin": "ok",
+    "5-constant": "ok",
+    "5-strides": "ok",
+    "5-repeat": "ok",
+    "5-varied": "ok",
+    "predictors": "ok",
+    "mean-no-intermediate-rounding": "ok",
+    "border-degenerate": "ok",
+    "contrast-expiry": "ok",
+    "distance-saturation": "ok",
+    "mixed-64": "ok",
+    "large-axis": "ok",
+    "max-batch": "ok"
+  },
+  "profiles": [
+    {
+      "op": 1,
+      "pixels": 726955,
+      "Ir": 1110148,
+      "peak_bytes": 3629056,
+      "Ir_per_pixel": 1.527120660838704,
+      "points": 11.227223322323665
+    },
+    {
+      "op": 2,
+      "pixels": 726955,
+      "Ir": 1697074,
+      "peak_bytes": 3629056,
+      "Ir_per_pixel": 2.3344966332166366,
+      "points": 9.596069420975608
+    },
+    {
+      "op": 3,
+      "pixels": 726955,
+      "Ir": 754453,
+      "peak_bytes": 3629056,
+      "Ir_per_pixel": 1.0378262753540453,
+      "points": 12.545578856894277
+    },
+    {
+      "op": 4,
+      "pixels": 726955,
+      "Ir": 1281774,
+      "peak_bytes": 3629056,
+      "Ir_per_pixel": 1.7632095521731057,
+      "points": 14.548741713385873
+    },
+    {
+      "op": 5,
+      "pixels": 726955,
+      "Ir": 720643,
+      "peak_bytes": 3629056,
+      "Ir_per_pixel": 0.9913172067046792,
+      "points": 14.45518664061069
+    }
+  ],
+  "policies": {
+    "2": [
+      "up"
+    ],
+    "3": [
+      "replicate"
+    ]
+  },
+  "peak_bytes": 3629056,
+  "memory_points": 7.98581644120535
+}

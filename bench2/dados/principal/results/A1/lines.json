@@ -1,0 +1,15 @@
+{
+  "main.nim": 35,
+  "src/contorno.nim": 152,
+  "src/contraste.nim": 279,
+  "src/distancia.nim": 251,
+  "src/reconstrucao.nim": 301,
+  "src/saida.nim": 52,
+  "src/simd.nim": 100,
+  "src/suavizacao.nim": 392,
+  "src/sysio.nim": 95,
+  "src/transpor.nim": 72,
+  "tests/mede.py": 83,
+  "tests/referencia.py": 118,
+  "tests/testa.py": 142
+}

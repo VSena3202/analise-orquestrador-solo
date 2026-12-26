@@ -1,0 +1,14 @@
+{
+  "main.nim": 23,
+  "src/io.nim": 89,
+  "src/op1.nim": 337,
+  "src/op2.nim": 316,
+  "src/op3.nim": 197,
+  "src/op4.nim": 417,
+  "src/op5.nim": 271,
+  "src/simd.nim": 454,
+  "tests/bench.py": 139,
+  "tests/gen.py": 153,
+  "tests/reference.py": 366,
+  "tests/run_tests.py": 404
+}

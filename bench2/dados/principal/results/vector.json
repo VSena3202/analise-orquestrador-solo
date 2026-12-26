@@ -1,0 +1,99 @@
+{
+  "score": 13.1847,
+  "cases": {
+    "empty": "ok",
+    "example": "ok",
+    "rounding": "ok",
+    "border": "ok",
+    "1-single": "ok",
+    "1-thin": "ok",
+    "1-constant": "ok",
+    "1-strides": "ok",
+    "1-repeat": "ok",
+    "1-varied": "ok",
+    "2-single": "ok",
+    "2-thin": "ok",
+    "2-constant": "ok",
+    "2-strides": "ok",
+    "2-repeat": "ok",
+    "2-varied": "ok",
+    "3-single": "ok",
+    "3-thin": "ok",
+    "3-constant": "ok",
+    "3-strides": "ok",
+    "3-repeat": "ok",
+    "3-varied": "ok",
+    "4-single": "ok",
+    "4-thin": "ok",
+    "4-constant": "ok",
+    "4-strides": "ok",
+    "4-repeat": "ok",
+    "4-varied": "ok",
+    "5-single": "ok",
+    "5-thin": "ok",
+    "5-constant": "ok",
+    "5-strides": "ok",
+    "5-repeat": "ok",
+    "5-varied": "ok",
+    "predictors": "ok",
+    "mean-no-intermediate-rounding": "ok",
+    "border-degenerate": "ok",
+    "contrast-expiry": "ok",
+    "distance-saturation": "ok",
+    "mixed-64": "ok",
+    "large-axis": "ok",
+    "max-batch": "ok"
+  },
+  "profiles": [
+    {
+      "op": 1,
+      "pixels": 726955,
+      "Ir": 7390139,
+      "peak_bytes": 1687552,
+      "Ir_per_pixel": 10.165882344849406,
+      "points": 0.8065198451431942
+    },
+    {
+      "op": 2,
+      "pixels": 726955,
+      "Ir": 27061705,
+      "peak_bytes": 1687552,
+      "Ir_per_pixel": 37.22610753072749,
+      "points": 0.09373595364636947
+    },
+    {
+      "op": 3,
+      "pixels": 726955,
+      "Ir": 3980181,
+      "peak_bytes": 1687552,
+      "Ir_per_pixel": 5.475140827148861,
+      "points": 1.8468336082441181
+    },
+    {
+      "op": 4,
+      "pixels": 726955,
+      "Ir": 110809705,
+      "peak_bytes": 3276800,
+      "Ir_per_pixel": 152.4299372038159,
+      "points": 0.021433143118217063
+    },
+    {
+      "op": 5,
+      "pixels": 726955,
+      "Ir": 13489334,
+      "peak_bytes": 1687552,
+      "Ir_per_pixel": 18.555940876670494,
+      "points": 0.4161797509404363
+    }
+  ],
+  "policies": {
+    "2": [
+      "up"
+    ],
+    "3": [
+      "replicate"
+    ]
+  },
+  "peak_bytes": 3276800,
+  "memory_points": 10.0
+}
