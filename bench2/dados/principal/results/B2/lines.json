@@ -1,0 +1,14 @@
+{
+  "main.nim": 20,
+  "src/frameio.nim": 114,
+  "src/op1.nim": 9,
+  "src/op2.nim": 366,
+  "src/op3.nim": 140,
+  "src/op4.nim": 9,
+  "src/op5.nim": 9,
+  "src/simd.nim": 455,
+  "tests/bench.py": 270,
+  "tests/gen.py": 212,
+  "tests/reference.py": 416,
+  "tests/run_tests.py": 418
+}

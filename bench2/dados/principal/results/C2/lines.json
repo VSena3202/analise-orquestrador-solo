@@ -1,0 +1,17 @@
+{
+  "main.nim": 28,
+  "src/division.nim": 51,
+  "src/op1.nim": 446,
+  "src/op2.nim": 433,
+  "src/op3.nim": 120,
+  "src/op4.nim": 344,
+  "src/op5.nim": 233,
+  "src/rowio.nim": 70,
+  "src/simd.nim": 95,
+  "src/start.nim": 87,
+  "src/transpose.nim": 75,
+  "tests/bench.py": 30,
+  "tests/reference.nim": 107,
+  "tests/run_tests.py": 174,
+  "tests/test_division.nim": 49
+}

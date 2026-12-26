@@ -60,3 +60,7 @@ O operador conhecia a ordem. As notas e entregas foram abertas após o bloco. N�
 ## Adendo posterior à autorização de continuidade
 
 A revisão de ../logs/B1.err esclareceu a parada das revisões. O CLI interrompeu tarefas de fundo ainda abertas dez minutos após o último turno. O limite interno do CLI é diferente dos 90 minutos da sessão. A causa documentada da nota zero continua sendo o OOM de compilação do juiz. Após a autorização de 26/12 às 14h, continue.sh estendeu em memória os identificadores aceitos e a ordem de pilot.sh e round.sh, acrescentando verificação de orçamento e captura de eventos. Os arquivos congelados permanecem intactos na máquina de execução.
+
+## Bloco 2
+
+B2 foi seguida por C2 e A2. A primeira C2 parou por indisponibilidade de cota, com rate_limit e saída 1. Preservei a tentativa em interrupcoes/C2, inclusive o custo de US$ 3,3762962. Durante o diagnóstico apareceu o erro de compilação parcial dessa tentativa. O motivo da repetição foi a rejeição da API. A única repetição partiu de pasta vazia após a renovação. O lançador passou a reservar margem de cota, aguardando renovação com utilização de 40% ou mais na janela de cinco horas. Sem alterações do juiz ou dos limites. B2 falhou em pixels, C2 obteve 88,7574 e A2 obteve 89,1629. O gateway passou na verificação de saúde às 14h50 e às 17h28.

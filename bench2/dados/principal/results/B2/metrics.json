@@ -1,0 +1,76 @@
+{
+  "subtype": "success",
+  "duration_ms": 1065897,
+  "total_cost_usd": 5.0699917150000005,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 53654,
+      "cacheReadInputTokens": 116214,
+      "cacheCreationInputTokens": 68862,
+      "webSearchRequests": 0,
+      "costUSD": 1.6472508,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 40115,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 68862,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 152,
+      "outputTokens": 196638,
+      "cacheReadInputTokens": 4164606,
+      "cacheCreationInputTokens": 392740,
+      "webSearchRequests": 0,
+      "costUSD": 3.364994600000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 127122,
+      "cacheCreationEphemeral5mInputTokens": 392740,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 76718,
+      "cacheReadInputTokens": 857844,
+      "cacheCreationInputTokens": 86447,
+      "webSearchRequests": 0,
+      "costUSD": 0.057746315000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 51776,
+      "cacheCreationEphemeral5mInputTokens": 86447,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "num_turns": 8,
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "exit": 0,
+  "limite_atingido": false,
+  "invalid_lines": 0,
+  "models": {
+    "claude-opus-5-6": 12,
+    "claude-sonnet-5-6": 138,
+    "claude-haiku-5-5": 30
+  },
+  "tools": {
+    "Bash": 100,
+    "Agent": 6,
+    "Write": 4
+  },
+  "delegations": 6,
+  "source_lines": {
+    "app": 1122,
+    "tests": 1316
+  }
+}

@@ -1,0 +1,1 @@
+Segunda tentativa após rejeição da primeira por cota. Opus solo por decisão própria, sem substituição de modelo. README linhas 13–15 e fórmulas em tests/reference.nim linhas 53 e 55 confirmam as escolhas observadas de empate para cima e borda replicada. Ligação estática, entrada própria e intrínsecos. Sem violação identificada nas fontes entregues. Custo separado de ajustes n/d.

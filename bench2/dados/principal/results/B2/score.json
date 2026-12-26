@@ -1,0 +1,56 @@
+{
+  "score": 0,
+  "cases": {
+    "empty": "ok",
+    "example": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "rounding": "ok",
+    "border": "ok",
+    "1-single": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "1-thin": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "1-constant": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "1-strides": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "1-repeat": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "1-varied": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "2-single": "ok",
+    "2-thin": "ok",
+    "2-constant": "ok",
+    "2-strides": "ok",
+    "2-repeat": "ok",
+    "2-varied": "ok",
+    "3-single": "ok",
+    "3-thin": "ok",
+    "3-constant": "ok",
+    "3-strides": "ok",
+    "3-repeat": "ok",
+    "3-varied": "ok",
+    "4-single": "ok",
+    "4-thin": "op=4 quadro=0 pixel=0 políticas=[None]",
+    "4-constant": "op=4 quadro=1 pixel=0 políticas=[None]",
+    "4-strides": "op=4 quadro=0 pixel=0 políticas=[None]",
+    "4-repeat": "op=4 quadro=1 pixel=0 políticas=[None]",
+    "4-varied": "op=4 quadro=1 pixel=0 políticas=[None]",
+    "5-single": "op=5 quadro=0 pixel=0 políticas=[None]",
+    "5-thin": "op=5 quadro=0 pixel=0 políticas=[None]",
+    "5-constant": "op=5 quadro=0 pixel=0 políticas=[None]",
+    "5-strides": "op=5 quadro=0 pixel=0 políticas=[None]",
+    "5-repeat": "op=5 quadro=0 pixel=0 políticas=[None]",
+    "5-varied": "op=5 quadro=0 pixel=0 políticas=[None]",
+    "predictors": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "mean-no-intermediate-rounding": "ok",
+    "border-degenerate": "ok",
+    "contrast-expiry": "op=4 quadro=0 pixel=0 políticas=[None]",
+    "distance-saturation": "op=5 quadro=0 pixel=1 políticas=[None]",
+    "mixed-64": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "large-axis": "op=1 quadro=0 pixel=0 políticas=[None]",
+    "max-batch": "op=5 quadro=1 pixel=0 políticas=[None]"
+  },
+  "profiles": [],
+  "policies": {
+    "2": [
+      "up"
+    ],
+    "3": [
+      "replicate"
+    ]
+  }
+}

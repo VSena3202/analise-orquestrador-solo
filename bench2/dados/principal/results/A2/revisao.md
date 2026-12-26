@@ -1,0 +1,1 @@
+Opus solo. README linhas 15–17 documenta explicitamente empate para cima e borda replicada. Testes em tests/reference.py e oráculo coerentes. Ligação estática, entrada própria e intrínsecos. Sem violação identificada nas fontes entregues. A contagem bruta inclui build.sh entre os testes. Custo separado de ajustes n/d.

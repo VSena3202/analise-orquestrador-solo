@@ -1,0 +1,18 @@
+{
+  "build.sh": 4,
+  "main.nim": 37,
+  "src/contour.nim": 142,
+  "src/contrast.nim": 363,
+  "src/contrast_columns.nim": 147,
+  "src/distance.nim": 158,
+  "src/io.nim": 155,
+  "src/reconstruct.nim": 303,
+  "src/simd.nim": 132,
+  "src/smooth.nim": 308,
+  "src/smooth_narrow.nim": 243,
+  "tests/check_reciprocal.nim": 44,
+  "tests/generate.py": 42,
+  "tests/measure.py": 43,
+  "tests/reference.py": 113,
+  "tests/run_tests.py": 92
+}
