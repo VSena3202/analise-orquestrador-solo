@@ -1,0 +1,12 @@
+{
+  "camera/bio.nim": 96,
+  "camera/contrast.nim": 194,
+  "camera/distance.nim": 93,
+  "camera/edges.nim": 85,
+  "camera/portable.nim": 100,
+  "camera/reconstruct.nim": 116,
+  "camera/simd.nim": 145,
+  "camera/smooth.nim": 245,
+  "main.nim": 26,
+  "tests/run.py": 267
+}

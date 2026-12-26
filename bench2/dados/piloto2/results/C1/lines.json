@@ -1,0 +1,12 @@
+{
+  "main.nim": 25,
+  "src/bufio.nim": 105,
+  "src/contorno.nim": 136,
+  "src/contraste.nim": 190,
+  "src/distancia.nim": 119,
+  "src/reconstrucao.nim": 103,
+  "src/simd.nim": 128,
+  "src/suavizacao.nim": 278,
+  "tests/referencia.nim": 93,
+  "tests/testar.py": 160
+}

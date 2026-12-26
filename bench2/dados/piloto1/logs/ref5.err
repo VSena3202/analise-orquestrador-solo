@@ -1,0 +1,875 @@
+INFO:     Started server process [9]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:56451 (Press CTRL+C to quit)
+INFO:     127.0.0.1:38956 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38962 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:38978 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:38992 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:38996 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:39010 - "POST /api/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9]
+INFO:     Started server process [10]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:34319 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60404 - "POST /api/products/912345/bom HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60412 - "POST /api/stock/receipts HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10]
+INFO:     Started server process [11]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:58287 (Press CTRL+C to quit)
+INFO:     127.0.0.1:39904 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:39906 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:39910 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:39912 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:39924 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:39896 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11]
+INFO:     Started server process [18]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:32799 (Press CTRL+C to quit)
+INFO:     127.0.0.1:47790 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47798 - "GET /api/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47804 - "POST /api/products HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:47820 - "POST /api/machines HTTP/1.1" 409 Conflict
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [18]
+INFO:     Started server process [19]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:53255 (Press CTRL+C to quit)
+INFO:     127.0.0.1:46566 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46582 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46590 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46592 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46596 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46602 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46606 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46610 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46620 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46634 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46642 - "POST /api/orders/2/release HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:46656 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46672 - "GET /api/orders/2 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [19]
+INFO:     Started server process [20]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:44865 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48022 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:48028 - "POST /api/products HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:48030 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [20]
+INFO:     Started server process [21]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:48333 (Press CTRL+C to quit)
+INFO:     127.0.0.1:41194 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41202 - "POST /api/products HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:41208 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41222 - "GET /api/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41226 - "GET /api/products/2 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21]
+INFO:     Started server process [22]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:45715 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53504 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53508 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53520 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53530 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53542 - "GET /api/products/2/bom?version=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53550 - "GET /api/products/2/bom HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [22]
+INFO:     Started server process [23]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:41507 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35840 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35854 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35860 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35866 - "POST /api/products/1/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35882 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35896 - "POST /api/products/3/bom HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:35904 - "GET /api/products/3/bom HTTP/1.1" 404 Not Found
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [23]
+INFO:     Started server process [24]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:44001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:41194 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41200 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41212 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41216 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41232 - "POST /api/products/3/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41242 - "POST /api/products/4/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41252 - "GET /api/products/4/explosion?quantity=3 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [24]
+INFO:     Started server process [25]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52161 (Press CTRL+C to quit)
+INFO:     127.0.0.1:44552 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:44554 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:44562 - "POST /api/products/1/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:44572 - "GET /api/products/1/explosion?quantity=2 HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:44584 - "POST /api/products/1/bom HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [25]
+INFO:     Started server process [26]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52435 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35488 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35494 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35500 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35506 - "POST /api/stock/adjustments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35512 - "POST /api/stock/receipts HTTP/1.1" 409 Conflict
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [26]
+INFO:     Started server process [27]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:54649 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33438 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33454 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33464 - "POST /api/lots/1/block HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33472 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33480 - "POST /api/lots/1/block HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33494 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33498 - "POST /api/lots/1/unblock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33500 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [27]
+INFO:     Started server process [28]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:33617 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56704 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56718 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56734 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56740 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56752 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56756 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56762 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56768 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56776 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56778 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56792 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56806 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28]
+INFO:     Started server process [29]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:57673 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57206 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57210 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57226 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57238 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57252 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57262 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57266 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57280 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57292 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57306 - "POST /api/lots/1/block HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:57322 - "POST /api/stock/adjustments HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:57328 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [29]
+INFO:     Started server process [30]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:60455 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51240 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51246 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51258 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51266 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51268 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51282 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51296 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51298 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51306 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51312 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51318 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51330 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51340 - "POST /api/lots/2/unblock HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:51350 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [30]
+INFO:     Started server process [31]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:49885 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35034 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35036 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35038 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35046 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35048 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35062 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35070 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35084 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35086 - "POST /api/orders/1/cancel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35102 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35118 - "POST /api/orders/1/cancel HTTP/1.1" 409 Conflict
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [31]
+INFO:     Started server process [32]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:34579 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55526 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55542 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:55552 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55558 - "POST /api/products/1/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55574 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:55576 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55578 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55586 - "POST /api/products/3/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55602 - "POST /api/orders HTTP/1.1" 409 Conflict
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [32]
+INFO:     Started server process [33]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52939 (Press CTRL+C to quit)
+INFO:     127.0.0.1:46378 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46386 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46394 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46404 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46412 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46426 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46438 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46448 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46456 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46454 - "POST /api/orders/2/release HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:46464 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33]
+INFO:     Started server process [36]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:55705 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35978 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35986 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35996 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36008 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36024 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36026 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36030 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36042 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36050 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36058 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [36]
+INFO:     Started server process [37]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:44883 (Press CTRL+C to quit)
+INFO:     127.0.0.1:38022 - "POST /api/machines HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:38024 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [37]
+INFO:     Started server process [38]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:37887 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33780 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33782 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33790 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33804 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33814 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33824 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33834 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33836 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33838 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33854 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33860 - "GET /api/orders/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33872 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33882 - "POST /api/sessions/2/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33886 - "GET /api/orders/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33892 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33908 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [38]
+INFO:     Started server process [39]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:57757 (Press CTRL+C to quit)
+INFO:     127.0.0.1:46068 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46084 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46094 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46100 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46102 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46108 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46118 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46130 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46142 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46146 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46150 - "POST /api/sessions/1/reverse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46164 - "GET /api/orders/1 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [39]
+INFO:     Started server process [40]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:38169 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35772 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35782 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35788 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35790 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35798 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35800 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35810 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36636 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36648 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36652 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36666 - "POST /api/orders/1/steps/2/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:36674 - "POST /api/sessions/1/reverse HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:36688 - "POST /api/sessions/2/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36690 - "POST /api/sessions/1/reverse HTTP/1.1" 409 Conflict
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40]
+INFO:     Started server process [41]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:42447 (Press CTRL+C to quit)
+INFO:     127.0.0.1:40070 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40074 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40090 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40094 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40098 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40104 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40114 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40126 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40136 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:40144 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40158 - "GET /api/orders/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40172 - "GET /api/orders/1/cost HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [41]
+INFO:     Started server process [42]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:37711 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53204 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53206 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53222 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53224 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53234 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53248 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53258 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53266 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53278 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53284 - "POST /api/sessions/1/pause HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53296 - "POST /api/orders/1/steps/1/start HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:53308 - "POST /api/orders/1/steps/1/start HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:53322 - "POST /api/sessions/1/resume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53334 - "POST /api/sessions/1/pause HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53344 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [42]
+INFO:     Started server process [43]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:43297 (Press CTRL+C to quit)
+INFO:     127.0.0.1:47888 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47892 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47908 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47916 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47922 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47930 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47938 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47944 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47946 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:47954 - "POST /api/schedule HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47962 - "GET /api/orders/2 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [43]
+INFO:     Started server process [44]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:42515 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37188 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37202 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37206 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37208 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37212 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37216 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37218 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37220 - "POST /api/schedule HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:37222 - "POST /api/schedule HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [44]
+INFO:     Started server process [45]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:55917 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53062 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53070 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53082 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53084 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53096 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53098 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53104 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53110 - "POST /api/schedule HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53124 - "POST /api/schedule HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [45]
+INFO:     Started server process [46]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:59327 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54866 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54872 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54884 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54898 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54900 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54914 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54922 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:54938 - "POST /api/schedule HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [46]
+INFO:     Started server process [47]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50923 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35180 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45258 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45274 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45286 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45290 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45306 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45318 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45330 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45332 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45334 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45340 - "POST /api/schedule HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [47]
+INFO:     Started server process [48]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:53613 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56186 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56196 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56210 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56220 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56226 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56242 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56248 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56260 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56272 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56286 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56300 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56304 - "GET /api/serials/OP-1-0002 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56320 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56328 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56334 - "POST /api/serials/OP-1-0002/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56350 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48]
+INFO:     Started server process [49]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:49747 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59822 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59824 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59840 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59854 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59860 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59864 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59878 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59894 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59906 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59920 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59936 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59938 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59954 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59960 - "GET /api/serials/OP-1-0001 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [49]
+INFO:     Started server process [50]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:41725 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59264 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59280 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59292 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59306 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59312 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59326 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59336 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59350 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59362 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59374 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59388 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59408 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59410 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59416 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59430 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [50]
+INFO:     Started server process [51]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:36441 (Press CTRL+C to quit)
+INFO:     127.0.0.1:46574 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46590 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46606 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46608 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46622 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46626 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46628 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46642 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46646 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46662 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46674 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46682 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46698 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46708 - "POST /api/products/3/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46722 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46738 - "POST /api/products/3/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46742 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:46748 - "POST /api/orders/2/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46758 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:46766 - "GET /api/serials/OP-1-0001 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [51]
+INFO:     Started server process [52]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:55187 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50390 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50398 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50404 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50406 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50408 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50424 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50426 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50442 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33402 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33408 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33422 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33438 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33444 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33450 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33454 - "POST /api/products/3/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33464 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33470 - "POST /api/products/3/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33474 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33478 - "POST /api/orders/2/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33494 - "POST /api/orders/2/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33504 - "POST /api/sessions/2/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33514 - "GET /api/stock/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33524 - "POST /api/serials/OP-2-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33530 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33536 - "POST /api/products/4/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33542 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33548 - "POST /api/products/4/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33556 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33572 - "POST /api/orders/3/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33574 - "POST /api/orders/3/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:33578 - "POST /api/sessions/3/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33584 - "GET /api/stock/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33596 - "GET /api/trace/OP-3-0001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33598 - "GET /api/lots/1/where-used HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [52]
+INFO:     Started server process [53]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:42847 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45512 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45528 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45538 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45550 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45556 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45558 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45564 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45568 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45582 - "GET /api/orders/1/cost HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:45596 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45608 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45618 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45622 - "GET /api/orders/1/cost HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45628 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53]
+INFO:     Started server process [54]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:36229 (Press CTRL+C to quit)
+INFO:     127.0.0.1:44440 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:44442 - "GET /api/machines/1/kpis?from=2026-01-05T10%3A00&to=2026-01-05T11%3A00 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [54]
+INFO:     Started server process [55]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:55055 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57326 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57332 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57338 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57350 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57364 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57368 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57380 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57388 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57394 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57408 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57424 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57438 - "POST /api/sessions/2/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57442 - "GET /api/orders/1/cost HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [55]
+INFO:     Started server process [56]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:41813 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50248 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50264 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50272 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50286 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50292 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50298 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50304 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50310 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50320 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50332 - "POST /api/sessions/1/pause HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50336 - "POST /api/sessions/1/resume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50342 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50352 - "GET /api/machines/1/kpis?from=2026-01-05T08%3A10&to=2026-01-05T08%3A30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50364 - "GET /api/machines/1/kpis?from=2026-01-05T08%3A10&to=2026-01-05T08%3A40 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [56]
+INFO:     Started server process [57]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:56013 (Press CTRL+C to quit)
+INFO:     127.0.0.1:38744 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38760 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38776 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38780 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38782 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38798 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38802 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38814 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38822 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38834 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38836 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38846 - "POST /api/sessions/2/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38854 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38862 - "POST /api/sessions/3/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38868 - "GET /api/machines/1/kpis?from=2026-01-05T08%3A00&to=2026-01-05T09%3A00 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38882 - "GET /api/orders/1/cost HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [57]
+INFO:     Started server process [58]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:40813 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55280 - "POST /api/import/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55290 - "GET /api/products HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [58]
+INFO:     Started server process [59]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50059 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55468 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55484 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55486 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55502 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55508 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55512 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55518 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55524 - "GET /api/reports/orders.csv?status=draft HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55534 - "GET /api/reports/orders.csv?status=done HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55544 - "GET /api/reports/orders.csv?status=bad HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [59]
+INFO:     Started server process [60]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:33201 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37192 - "POST /api/import/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37194 - "GET /api/products HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [60]
+INFO:     Started server process [61]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:40035 (Press CTRL+C to quit)
+INFO:     127.0.0.1:38530 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:38536 - "POST /api/import/products HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:38540 - "GET /api/products HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [61]
+INFO:     Started server process [62]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:56635 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37056 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37064 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37078 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37086 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37102 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37118 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37134 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37136 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37144 - "POST /api/products/3/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37156 - "POST /api/products/3/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37172 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37180 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37182 - "POST /api/products/4/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37184 - "POST /api/products/4/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37194 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37206 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37216 - "POST /api/products/5/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37220 - "POST /api/products/5/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37230 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:37246 - "GET /api/reports/orders.csv HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [62]
+INFO:     Started server process [63]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:40763 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49536 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49552 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49558 - "POST /api/products/2/bom HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49562 - "POST /api/machines HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49570 - "POST /api/products/2/routing HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49572 - "POST /api/stock/receipts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49584 - "POST /api/orders HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49598 - "POST /api/orders/1/release HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49604 - "POST /api/orders/1/steps/1/start HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49614 - "POST /api/sessions/1/finish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49620 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49630 - "POST /api/serials/OP-1-0001/inspections HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49632 - "POST /api/stock/adjustments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49642 - "GET /api/stock/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49654 - "GET /api/serials/OP-1-0002 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49670 - "GET /api/stock/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49682 - "GET /api/lots/1/where-used HTTP/1.1" 200 OK
+All checks passed!
+app.py:184: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+app.py:266: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+app.py:487: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+app.py:498: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Success: no issues found in 2 source files
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 3.06s
+Wrote JSON report to coverage.json

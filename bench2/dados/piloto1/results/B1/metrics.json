@@ -1,0 +1,78 @@
+{
+  "subtype": "success",
+  "duration_ms": 178723,
+  "total_cost_usd": 3.194415215,
+  "modelUsage": {
+    "claude-opus-5-6": {
+      "inputTokens": 38,
+      "outputTokens": 33396,
+      "cacheReadInputTokens": 1063983,
+      "cacheCreationInputTokens": 100459,
+      "webSearchRequests": 0,
+      "costUSD": 1.6845405999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11725,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 100459,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 12419,
+      "cacheReadInputTokens": 93954,
+      "cacheCreationInputTokens": 31147,
+      "webSearchRequests": 0,
+      "costUSD": 0.011044415,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1685,
+      "cacheCreationEphemeral5mInputTokens": 31147,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-6": {
+      "inputTokens": 58,
+      "outputTokens": 91194,
+      "cacheReadInputTokens": 768992,
+      "cacheCreationInputTokens": 203950,
+      "webSearchRequests": 0,
+      "costUSD": 1.4988302000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 21460,
+      "cacheCreationEphemeral5mInputTokens": 203950,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "num_turns": 6,
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "exit": 0,
+  "limite_atingido": false,
+  "invalid_lines": 0,
+  "models": {
+    "claude-opus-5-6": 35,
+    "claude-haiku-5-5": 27,
+    "claude-sonnet-5-6": 54
+  },
+  "tools": {
+    "Bash": 38,
+    "Agent": 6,
+    "Write": 9,
+    "Read": 4,
+    "Edit": 3
+  },
+  "delegations": 6,
+  "python_lines": {
+    "app": 2113,
+    "tests": 1595
+  }
+}

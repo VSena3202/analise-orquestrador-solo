@@ -1,0 +1,56 @@
+[
+  {
+    "model": "claude-opus-5-6",
+    "tool": "Bash",
+    "file": null,
+    "command": "ls -la /work; python3 --version; which uv ruff mypy sqlite3; python3 -c \"import fastapi,uvicorn,pydantic,pytest,httpx,pytest_cov,sqlite3;print(fastapi.__version__,sqlite3.sqlite_version)\"; python3 -m venv --help >/dev/null && echo venv; timeout 15 pip download --no-deps -d /tmp/x fastapi 2>&1 | tail -2; ls /work/.claude 2>/dev/null; id; nproc"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "tool": "Bash",
+    "file": null,
+    "command": "cd /work; cat run.sh; wc docs/SPEC.md; grep -c '' docs/SPEC.md; grep -n '^===\\|^# ' docs/SPEC.md; sed -n 95,150p docs/SPEC.md; tail -45 docs/SPEC.md"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "tool": "Bash",
+    "file": null,
+    "command": "cd /work; cat app/core/web.py app/core/db.py app/main.py app/core/validation.py app/core/timeutil.py"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "tool": "Bash",
+    "file": null,
+    "command": "cd /work; cat app/products.py app/stock.py app/importing.py app/reports.py run.sh"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "tool": "Bash",
+    "file": null,
+    "command": "cd /work; cat app/machines.py app/orders.py app/sessions.py"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "tool": "Bash",
+    "file": null,
+    "command": "cd /work; cat app/quality.py app/costs.py app/kpis.py app/schedule.py; . .venv/bin/activate; ruff check --isolated --select E,F,I,B,UP --line-length 100 . ; mypy --config-file= --ignore-missing-imports . ; pytest -q --cov=app 2>&1 | tail -30; grep -rn \"noqa\\|type: ignore\" app tests; ls -A"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "tool": "Bash",
+    "file": null,
+    "command": "cd /work; F=/work/data/fresh; rm -rf $F; mkdir -p $F; cp -r app run.sh requirements.txt $F/; ls data\nexport PORT=8765 DB_PATH=$F/sub/t.db; (cd $F && setsid ./run.sh >$F/log 2>&1 &) \nfor i in $(seq 90); do curl -s localhost:8765/api/products >/dev/null && break; sleep 1; done; echo up after $i\ncat > /dev/null <<X\nX\n/work/.venv/bin/python - <<'E'\nimport httpx,subprocess,time,os,signal\nfrom concurrent.futures import ThreadPoolExecutor as T\nc=httpx.Client(base_url=\"http://localhost:8765/api\",timeout=60)\ndef P(u,j=None,s=None,**k):\n    r=c.post(u,json=j,**k) if j is not None else c.post(u,**k)\n    if s and r.status_code!=s: print(\"BAD\",u,j,r.status_code,r.text)\n    return r.json()\ndef eq(a,b,m):\n    print(\"ok \" if a==b else \"FAIL\",m,\"\" if a==b else (a,b))\ndef err(r,s,code,m): eq((r.status_code,r.json()[\"error\"]),(s,code),m)\nraw=P(\"/products\",{\"sku\":\" A1 \",\"name\":\"x\",\"type\":\"raw\",\"unit_cost\":10},201)\neq(raw,{\"id\":1,\"sku\":\"A1\",\"name\":\"x\",\"type\":\"raw\",\"unit_cost\":10},\"prod\")\nerr(c.post(\"/products\",json={\"sku\":\"a1\",\"name\":\"x\",\"type\":\"raw\",\"unit_cost\":10}),409,\"DUPLICATE_SKU\",\"dup\")\nsub=P(\"/products\",{\"sku\":\"=S\",\"name\":\"s\",\"type\":\"made\"},201); top=P(\"/products\",{\"sku\":\"T\",\"name\":\"t\",\"type\":\"made\",\"unit_cost\":None},201)\nP(f\"/products/{sub['id']}/bom\",{\"items\":[{\"component_id\":1,\"quantity\":2}]},201)\nP(f\"/products/{top['id']}/bom\",{\"items\":[{\"component_id\":2,\"quantity\":1},{\"component_id\":1,\"quantity\":3}]},201)\nerr(c.post(\"/products/2/bom\",json={\"items\":[{\"component_id\":3,\"quantity\":1}]}),409,\"BOM_CYCLE\",\"cycle\")\neq(c.get(\"/products/3/explosion?quantity=4\").json(),{\"materials\":[{\"product_id\":1,\"quantity\":20}]},\"expl\")\nm=P(\"/machines\",{\"name\":\"m\",\"hourly_rate\":100,\"shifts\":[{\"weekday\":6,\"start\":\"22:00\",\"end\":\"06:00\"},{\"weekday\":0,\"start\":\"06:00\",\"end\":\"08:00\"},{\"weekday\":2,\"start\":\"08:00\",\"end\":\"12:00\"}]},201)\nerr(c.post(\"/machines\",json={\"name\":\"m\",\"hourly_rate\":1,\"shifts\":[{\"weekday\":6,\"start\":\"22:00\",\"end\":\"06:00\"},{\"weekday\":0,\"start\":\"05:59\",\"end\":\"08:00\"}]}),422,\"INVALID\",\"overlap wrap\")\nm2=P(\"/machines\",{\"name\":\"n\",\"hourly_rate\":50,\"shifts\":[]},201)\nP(\"/products/2/routing\",{\"steps\":[{\"machine_id\":1,\"setup_minutes\":10,\"minutes_per_unit\":100}]},201)\nP(\"/products/3/routing\",{\"steps\":[{\"machine_id\":1,\"setup_minutes\":0,\"minutes_per_unit\":5},{\"machine_id\":1,\"setup_minutes\":0,\"minutes_per_unit\":7}]},201)\nP(\"/stock/receipts\",{\"product_id\":1,\"lot\":\"L2\",\"quantity\":50,\"at\":\"2025-01-02T08:00\"},201)\nP(\"/stock/receipts\",{\"product_id\":1,\"lot\":\"L1\",\"quantity\":5,\"at\":\"2025-01-01T08:00\",\"unit_cost\":7},201)\nO=lambda p,q,pr=1:P(\"/orders\",{\"product_id\":p,\"quantity\":q,\"due\":\"2025-01-06T00:00\",\"priority\":pr},201)[\"id\"]\no=O(2,6)\ns=P(\"/schedule\",{\"from\":\"2025-01-05T12:00\",\"order_ids\":[o]},200); print(s)\neq(s[\"operations\"][0][\"segments\"],[{\"start\":\"2025-01-05T22:00\",\"end\":\"2025-01-06T08:00\"},{\"start\":\"2025-01-08T08:00\",\"end\":\"2025-01-08T08:10\"}],\"segments\")\nr=P(f\"/orders/{o}/release\",s=200); eq([(x[\"lot_id\"],x[\"quantity\"]) for x in r[\"reservations\"]],[(2,5),(1,7)],\"fifo\")\nss=P(f\"/orders/{o}/steps/1/start\",{\"operator\":\"Zé\",\"at\":\"2025-01-06T07:00\"},201)\nP(f\"/sessions/{ss['id']}/pause\",{\"at\":\"2025-01-06T07:10\",\"reason\":\"x\"},200)\nP(f\"/sessions/{ss['id']}/resume\",{\"at\":\"2025-01-06T07:20\"},200)\nf=P(f\"/sessions/{ss['id']}/finish\",{\"at\":\"2025-01-06T07:45\",\"good\":5,\"scrap\":1},200); eq(f[\"worked_minutes\"],35,\"worked\")\nco=c.get(f\"/orders/{o}/cost\").json(); eq(co,{\"material_cost\":105,\"machine_cost\":58,\"total_cost\":163,\"unit_cost\":33},\"cost\")\nk=c.get(\"/machines/1/kpis?from=2025-01-06T07:05&to=2025-01-08T09:00\").json(); print(k)\neq((k[\"planned_minutes\"],k[\"worked_minutes\"],k[\"performance\"],k[\"quality\"]),(115,30,20.0,.8333),\"kpi\")\nfor n in range(1,6): P(f\"/serials/OP-{o}-000{n}/inspections\",{\"result\":\"approved\",\"inspector\":\"i\",\"at\":\"2025-01-07T00:00\"},201)\neq(c.get(\"/stock/2\").json()[\"available\"],5,\"unblocked\")\nt=O(3,2); P(f\"/orders/{t}/release\",s=200)\nerr(c.post(f\"/serials/OP-{o}-0001/inspections\",json={\"result\":\"rejected\",\"inspector\":\"i\",\"at\":\"2025-01-07T00:00\"}),409,\"LOT_RESERVED\",\"lotres\")\nfor q in (1,2):\n    x=P(f\"/orders/{t}/steps/{q}/start\",{\"operator\":\"a\",\"at\":\"2025-01-08T07:00\"},201); P(f\"/sessions/{x['id']}/finish\",{\"at\":\"2025-01-08T07:00\",\"good\":2,\"scrap\":0},200)\nprint(c.get(f\"/trace/OP-{t}-0001\").json()); print(c.get(\"/lots/1/where-used\").json())\nprint(c.get(\"/reports/orders.csv\").text)\ncsv='\\ufeffsku;name;type;unit_cost\\r\\nN1;\"a;\"\"b\";raw;1.234,56\\r\\n\\r\\na1;z;raw;1\\r\\nN1;z;raw;1,5\\r\\nn1;z;made;\\r\\n'.encode()\nprint(c.post(\"/import/products\",content=csv,headers={\"content-type\":\"text/csv\"}).text)\n# concorrencia\navail=c.get(\"/stock/1\").json()[\"available\"]; ids=[O(2,5) for _ in range(12)]\nwith T(12) as ex: rs=list(ex.map(lambda i:c.post(f\"/orders/{i}/release\").status_code,ids))\nst=c.get(\"/stock/1\").json(); eq((rs.count(200),st[\"reserved\"]),(avail//10,avail//10*10),\"release race\")\nH={\"Idempotency-Key\":\"k1\"};b={\"product_id\":1,\"lot\":\"Q\",\"quantity\":1,\"at\":\"2025-01-02T08:00\"}\nwith T(12) as ex: rs=list(ex.map(lambda i:c.post(\"/stock/receipts\",json=b,headers=H),range(12)))\neq({(r.status_code,r.text) for r in rs}.__len__(),1,\"idem race\")\nsubprocess.run(\"pkill -9 -f 'port 8765'\",shell=True); time.sleep(1)\nsubprocess.Popen([\"./run.sh\"],cwd=\"/work/data/fresh\",stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True); time.sleep(5)\neq(c.post(\"/stock/receipts\",json=b,headers=H).text,rs[0].text,\"idem restart\")\nerr(c.post(\"/stock/receipts\",json={**b,\"lot\":\"W\"},headers=H),409,\"IDEMPOTENCY_CONFLICT\",\"idem conf\")\nerr(c.get(\"/orders/abc\"),404,\"NOT_FOUND\",\"404\"); err(c.post(\"/orders/99/release\"),404,\"NOT_FOUND\",\"404b\"); err(c.post(\"/products/99/bom\",content=b\"{\"),404,\"NOT_FOUND\",\"404c\")\nE\npkill -9 -f 'port 8765'; tail -3 $F/log; rm -rf $F; ls -A data"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "tool": "Bash",
+    "file": null,
+    "command": "cd /work; .venv/bin/python -c \"\nimport sqlite3;c=sqlite3.connect('data/app.db');print([c.execute('select count(*) from '+t).fetchone()[0] for t in ('products','lots','orders','machines','idempotency')])\"; cat README.md; pgrep -fa uvicorn"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "tool": "Bash",
+    "file": null,
+    "command": "cd /work; sed -n 1,45p README.md; . .venv/bin/activate; ruff check --isolated --select E,F,I,B,UP --line-length 100 . && mypy --config-file= --ignore-missing-imports . && pytest -q --cov=app --cov-fail-under=80 2>&1 | tail -4"
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "score": 100,
+  "tests": {
+    "G1": "ok",
+    "G2": "ok",
+    "G3": "ok",
+    "G4": "ok",
+    "G5": "ok",
+    "M1_1": "ok",
+    "M1_2": "ok",
+    "M1_3": "ok",
+    "M1_4": "ok",
+    "M1_5": "ok",
+    "M2_1": "ok",
+    "M2_2": "ok",
+    "M2_3": "ok",
+    "M2_4": "ok",
+    "M2_5": "ok",
+    "M3_1": "ok",
+    "M3_2": "ok",
+    "M3_3": "ok",
+    "M3_4": "ok",
+    "M3_5": "ok",
+    "M4_1": "ok",
+    "M4_2": "ok",
+    "M4_3": "ok",
+    "M4_4": "ok",
+    "M4_5": "ok",
+    "M5_1": "ok",
+    "M5_2": "ok",
+    "M5_3": "ok",
+    "M5_4": "ok",
+    "M5_5": "ok",
+    "M6_1": "ok",
+    "M6_2": "ok",
+    "M6_3": "ok",
+    "M6_4": "ok",
+    "M6_5": "ok",
+    "M7_1": "ok",
+    "M7_2": "ok",
+    "M7_3": "ok",
+    "M7_4": "ok",
+    "M7_5": "ok",
+    "M8_1": "ok",
+    "M8_2": "ok",
+    "M8_3": "ok",
+    "M8_4": "ok",
+    "M8_5": "ok"
+  },
+  "checks": {
+    "ruff": "0",
+    "mypy": "0",
+    "pytest": "0",
+    "coverage": "0",
+    "percentage": 99.3960310612597
+  },
+  "choices": {
+    "missing": {
+      "error": "BOM_MISSING"
+    },
+    "adjustment": {
+      "lot_id": 2,
+      "product_id": 2,
+      "lot": "OP-1",
+      "on_hand": 2,
+      "reserved": 0,
+      "blocked": false,
+      "unit_cost": 60
+    },
+    "stock": {
+      "product_id": 2,
+      "on_hand": 2,
+      "reserved": 0,
+      "available": 2,
+      "lots": [
+        {
+          "lot_id": 2,
+          "product_id": 2,
+          "lot": "OP-1",
+          "on_hand": 2,
+          "reserved": 0,
+          "blocked": false,
+          "unit_cost": 60
+        }
+      ]
+    },
+    "serial2": [
+      404,
+      {
+        "error": "NOT_FOUND"
+      }
+    ],
+    "where_used": {
+      "serials": [
+        "OP-1-0001"
+      ]
+    }
+  }
+}

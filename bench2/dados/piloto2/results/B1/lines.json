@@ -1,0 +1,15 @@
+{
+  "main.nim": 20,
+  "src/arena.nim": 10,
+  "src/bufio.nim": 66,
+  "src/op1.nim": 86,
+  "src/op2.nim": 299,
+  "src/op3.nim": 93,
+  "src/op4.nim": 279,
+  "src/op5.nim": 150,
+  "src/simd.nim": 188,
+  "src/transpose.nim": 158,
+  "tests/bench.py": 256,
+  "tests/reference.py": 704,
+  "tests/run_tests.py": 545
+}
