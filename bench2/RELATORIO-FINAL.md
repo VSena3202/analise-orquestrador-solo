@@ -1,5 +1,7 @@
 # Delegar a implementação melhorou o resultado?
 
+[Relatório completo, histórico e diagnóstico das falhas](RELATORIO-COMPLETO.md)
+
 **Nesta tarefa Nim, exigir delegação reduziu tempo e custo por tentativa, mas nenhuma das três entregas passou dentro dos limites, enquanto o trabalho solo e a delegação livre tiveram três acertos cada e a comparação entre eles foi inconclusiva.**
 
 ## O que foi comparado

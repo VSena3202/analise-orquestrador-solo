@@ -10,9 +10,10 @@ Em nove sessões de programação Nim, o Opus 5.6 entregou três soluções vál
 
 **A comparação entre A e C foi inconclusiva.** Duas entregas de B excederam a memória de compilação e uma ficou incompleta. Com mais memória para compilar, uma das duas passou e a outra errou pixels. O CLI interrompeu tarefas de fundo nas três sessões de B. Os resultados se aplicam à configuração testada.
 
+- [Relatório completo, histórico e diagnóstico das falhas](bench2/RELATORIO-COMPLETO.md)
 - [Relatório final e limitações](bench2/RELATORIO-FINAL.md)
 - [Pré-registro](bench2/PREREGISTRO.md), [tarefa](bench2/TASK.md), [protocolo original](agent.md) e [validação do juiz](bench2/judge/VALIDACAO.md)
-- [Dados por rodada, logs e hashes](bench2/dados/README.md), [tabelas](bench2/analise/) e [histórico](CHANGELOG.md)
+- [Dados por rodada, logs e hashes](bench2/dados/LEIAME-DADOS.md), [tabelas](bench2/analise/) e [histórico](CHANGELOG.md)
 
 ## Reprodução sem chamadas ao Claude
 
