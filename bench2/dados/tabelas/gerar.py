@@ -62,7 +62,7 @@ def delegations(k, calls, flow):
         u=end.get('usage',{})
         seconds=(datetime.fromisoformat(end['written_at'])-datetime.fromisoformat(start['written_at'])).total_seconds()
         agents.append(dict(**k,id=uid,agente=call['agent'],modelo='|'.join(sorted(observed)),
-                           escopo=call['description'],usd=u.get('cost_usd'),tokens=u.get('total_tokens'),
+                           escopo=call['description'],assincrona=int(start['is_backgrounded']),usd=u.get('cost_usd'),tokens=u.get('total_tokens'),
                            duracao_ms=u.get('duration_ms'),intervalo_s=seconds,status=end['status'],
                            interrompida=int(end['status']=='stopped'),linha_log=line))
 
@@ -92,7 +92,9 @@ def collect(folder, name):
             'compilacao_137' if score.get('build_error')==137 else 'pixels')
     row=dict(**k,incluida=int(folder=='principal'),entrega=status,nota=score['score'],
              usd=m['total_cost_usd'],inicio=t['start'],fim=t['finish'],segundos=t['elapsed_s'],
-             ultimo_ms=m['duration_ms'],turnos=m['num_turns'],delegacoes=len(calls))
+             ultimo_ms=m['duration_ms'],turnos=sum(e['num_turns'] for e in flow if e['type']=='result'),
+             turnos_ultimo=m['num_turns'],delegacoes=len(calls))
+    assert row['turnos']==sum(e['type']=='result' or (e['type']=='user' and not e.get('parent_tool_use_id')) for e in flow)
     usage(row,m['modelUsage'])
     row['readme']=int((base/'runs'/name/'README.md').exists())
     if folder=='piloto1':
@@ -148,6 +150,7 @@ for n in 'A1 B1 B2 A2 A3 B3'.split():
         agents.append(dict(**k,agente=agent,modelo=override or models[agent.split('-')[0]],linha_log=line))
 
 sources=sorted(ROOT.glob('*/results/events-*.txt'))
+sources+=sorted(ROOT.glob('completo/events-*.txt'))
 sources+=sorted(ROOT.glob('*/results/??/docker-events.txt'))
 sources+=sorted(ROOT.glob('interrupcoes/*/results/events-*.txt'))
 seen=set()

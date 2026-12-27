@@ -9,7 +9,7 @@
 | [sessoes.csv](tabelas/sessoes.csv) | Tentativa de participante, inclusive a interrompida e os seis antecedentes de chat | 22 |
 | [delegacoes.csv](tabelas/delegacoes.csv) | Chamada de agente, inclusive as interrompidas | 47 |
 | [operacoes.csv](tabelas/operacoes.csv) | Julgamento Nim × operação, inclusive casos sem perfil e reavaliações identificadas | 90 |
-| [eventos_docker.csv](tabelas/eventos_docker.csv) | Linha de arquivo de eventos, com sobreposições preservadas | 203 |
+| [eventos_docker.csv](tabelas/eventos_docker.csv) | Linha de arquivo de eventos, com sobreposições preservadas | 225 |
 
 Os CSVs são UTF-8, com vírgula entre campos, ponto decimal e primeira linha de nomes. **Campo vazio significa não aplicável ou indisponível.** Zero é uma medição ou um contador zero. Os IDs de sessão se repetem entre protocolos. Use a chave composta `serie, sessao, tentativa`. As fontes são os artefatos públicos com dados sensíveis removidos. Não execute código de participante no host.
 
@@ -66,6 +66,8 @@ O chat não tem JSONL público. Os campos recuperáveis vêm de meta.json, score
 
 ## Acesso por tipo de evidência
 
+Os [controles posteriores à crítica](completo/controles.json) trazem build (saída e diagnóstico de compilação) e C3 (operação, entrada, pixels e Ir por quadro e lote). Os [eventos desses controles](completo/events-controles.txt) integram o CSV de eventos. Estes diagnósticos estão fora das notas e dos cenários de operacoes.csv. O [código](../revisao/controles.py) usa cópias temporárias.
+
 | Arquivo ou grupo | Formato e conteúdo | Onde procurar |
 |---|---|---|
 | logs/*.jsonl | Um evento do CLI por linha, em ordem. type, subtype, written_at, message, task_id, tool_use_id, usage e result conforme o evento. Custos acumulados apenas no último result | [Principal](principal/logs/) · [Gestão](piloto1/logs/) · [Nim antigo](piloto2/logs/) · [Interrupção](interrupcoes/C2/logs/) |
@@ -90,7 +92,7 @@ O chat não tem JSONL público. Os campos recuperáveis vêm de meta.json, score
 | serie, sessao, tentativa | benchmark1, piloto1, piloto2 ou principal. Letra da variante e bloco. Número da tentativa a partir de 1. A C2 principal válida é a tentativa 2 |
 | incluida, entrega, nota | 1 se pertence à análise principal. pontuada no chat, valida para sucesso, compilacao_137 para os OOM do juiz, pixels para incorreção, cota para a tentativa parcial. Nota da regra original da série, inclusive o zero da pasta parcial, excluído da análise |
 | usd, inicio, fim, segundos, ultimo_ms | Custo total estimado pelo CLI, horários ISO do primeiro e último evento útil, duração observada em segundos e duration_ms do último result. No chat valem custo e segundos registrados em meta.json |
-| turnos, delegacoes | num_turns do último result e quantidade de chamadas. No chat contam-se as entradas delegates de audit.json |
+| turnos, turnos_ultimo, delegacoes | Soma de num_turns dos segmentos result, valor apenas do último segmento e quantidade de chamadas. No chat contam-se as entradas delegates de audit.json |
 | opus_*, sonnet_*, haiku_* | Respectivamente claude-opus-5-6, claude-sonnet-5-6 e claude-haiku-5-5. Sufixos usd, entrada, saida, cache_criado, cache_lido, raciocinio correspondem a costUSD, inputTokens, outputTokens, cacheCreationInputTokens, cacheReadInputTokens e thinkingTokens. Não some raciocínio de novo à saída. Modelo ausente fica vazio |
 | readme, precedencia, serial2_http, doc_ajuste | Presença de README.md na raiz (1 ou 0). Em gestão, erro simultâneo, status HTTP do segundo serial e classificação do ajuste publicada no PILOTO.md |
 | linhas_app, linhas_testes, linhas_build | Linhas físicas de aplicação, testes incluindo medições, e build.sh separado em Nim. Em gestão, contagens Python de metrics. No chat, apenas Python de app e tests, sem interface estática |
@@ -103,7 +105,7 @@ O chat não tem JSONL público. Os campos recuperáveis vêm de meta.json, score
 | Colunas | Definição |
 |---|---|
 | serie, sessao, tentativa | Mesma chave de sessoes.csv |
-| id, agente, modelo, escopo | ID de uso da ferramenta, tipo de agente, modelo observado nas mensagens com parent_tool_use_id correspondente e descrição do pedido. No chat, modelo pela configuração do agente e eventual override, sem prompt individual disponível |
+| id, agente, modelo, escopo, assincrona | ID de uso da ferramenta, tipo de agente, modelo observado nas mensagens com parent_tool_use_id correspondente e descrição do pedido. assincrona é 1 para is_backgrounded verdadeiro no evento task_started, 0 para falso. No chat, modelo pela configuração do agente e eventual override, sem prompt individual disponível |
 | usd, tokens, duracao_ms | Custo individual quando registrado, total_tokens e duration_ms de usage na notificação. Os eventos disponíveis não discriminam dólares por chamada. O campo usd fica vazio, sem ratear o custo do modelo |
 | intervalo_s, status, interrompida, linha_log | Segundos entre task_started e task_notification para o mesmo ID, estado terminal, 1 para stopped e 0 para completed, número da linha da notificação no JSONL a partir de 1. Não some tempos concorrentes. No chat só consta a referência de linha histórica de delegates |
 

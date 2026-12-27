@@ -841,6 +841,8 @@
 ## completo 
 
 - [benchmark1.json](../completo/benchmark1.json)
+- [controles.json](../completo/controles.json)
 - [documentos.json](../completo/documentos.json)
+- [events-controles.txt](../completo/events-controles.txt)
 - [sessoes.json](../completo/sessoes.json)
 - [variantes.json](../completo/variantes.json)
