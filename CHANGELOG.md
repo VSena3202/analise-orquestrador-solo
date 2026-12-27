@@ -1,5 +1,10 @@
 # Histórico do Benchmark 2
 
+
+## Bloco 3 · 26 e 27/12/2026
+
+- Execução C3, A3, B3 e arquivamento do bloco final. Aguardada renovação da cota antes de B3.
+- Evidência de OOM na compilação de B3, preservado como zero na análise primária.
 ## Bloco 2 · 26/12/2026
 
 - Execução B2, C2, A2 com o protocolo Nim congelado. Dados, custos e evidências do Docker em bench2/dados.

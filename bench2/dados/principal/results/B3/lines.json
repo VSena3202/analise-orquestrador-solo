@@ -1,0 +1,16 @@
+{
+  "arena.nim": 31,
+  "es.nim": 92,
+  "main.nim": 23,
+  "op1.nim": 376,
+  "op2.nim": 335,
+  "op3.nim": 101,
+  "op4.nim": 270,
+  "op5.nim": 396,
+  "simd.nim": 360,
+  "tests/forca_bruta.py": 133,
+  "tests/gerar.py": 436,
+  "tests/medir.py": 219,
+  "tests/referencia.nim": 210,
+  "tests/rodar.py": 316
+}

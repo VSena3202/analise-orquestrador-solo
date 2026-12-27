@@ -1,0 +1,15 @@
+{
+  "blur.nim": 466,
+  "cameraio.nim": 36,
+  "contrast.nim": 188,
+  "distance.nim": 300,
+  "main.nim": 33,
+  "scalar.nim": 119,
+  "simd.nim": 134,
+  "sobel.nim": 125,
+  "tests/check_division.py": 26,
+  "tests/gen.py": 164,
+  "tests/run.py": 175,
+  "unfilter.nim": 224,
+  "vecutil.nim": 72
+}

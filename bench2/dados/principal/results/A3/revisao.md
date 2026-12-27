@@ -1,0 +1,1 @@
+Opus solo. README linhas 13–15 explica empate para cima e replicação. Fórmulas em tests/reference.py coerentes com as decisões medidas pelo oráculo. Aplicação Nim com intrínsecos. Sem indício de violação ou substituição de modelo. Custo de retrabalho n/d.

@@ -1,0 +1,15 @@
+{
+  "main.nim": 23,
+  "src/contrast.nim": 341,
+  "src/distance.nim": 109,
+  "src/rowio.nim": 81,
+  "src/simd.nim": 161,
+  "src/smallmean.nim": 210,
+  "src/smooth.nim": 393,
+  "src/sobel.nim": 104,
+  "src/startup.nim": 34,
+  "src/unfilter.nim": 332,
+  "tests/bench.py": 76,
+  "tests/reference.py": 105,
+  "tests/run.py": 200
+}

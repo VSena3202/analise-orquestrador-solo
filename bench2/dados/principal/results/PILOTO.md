@@ -64,3 +64,7 @@ A revisão de ../logs/B1.err esclareceu a parada das revisões. O CLI interrompe
 ## Bloco 2
 
 B2 foi seguida por C2 e A2. A primeira C2 parou por indisponibilidade de cota, com rate_limit e saída 1. Preservei a tentativa em interrupcoes/C2, inclusive o custo de US$ 3,3762962. Durante o diagnóstico apareceu o erro de compilação parcial dessa tentativa. O motivo da repetição foi a rejeição da API. A única repetição partiu de pasta vazia após a renovação. O lançador passou a reservar margem de cota, aguardando renovação com utilização de 40% ou mais na janela de cinco horas. Sem alterações do juiz ou dos limites. B2 falhou em pixels, C2 obteve 88,7574 e A2 obteve 89,1629. O gateway passou na verificação de saúde às 14h50 e às 17h28.
+
+## Bloco 3
+
+C3, A3 e B3 executadas na ordem prevista. Gateway restaurado durante a espera de cota antes de B3 e após a sessão. C3 obteve 69,1373, A3 obteve 89,4891 e B3 recebeu zero por OOM na compilação. Sem repetição ou mudança de protocolo. Os zeros de B1 e B3 permanecem mesmo na presença de resultados exploratórios com mais memória.

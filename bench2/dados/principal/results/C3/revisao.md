@@ -1,0 +1,1 @@
+Opus sem delegações. README linhas 12–13 e fórmulas em tests/gen.py coerentes com as escolhas medidas de empate para cima e replicação. Caminho escalar para larguras menores que 128 ou sem AVX2 e vetorial nos outros casos. Seleção por CPU e tamanho permitida. Sem violação identificada. Custo de retrabalho n/d.
