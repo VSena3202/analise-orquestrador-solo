@@ -1,5 +1,10 @@
 # Histórico do Benchmark 2
 
+## Relatório final · 27/12/2026
+
+- Relatório, resumo, limites de interpretação e instruções de reprodução.
+- Exportação pública com referências aos commits locais e remoção de dados de autenticação e identidade pessoal.
+
 ## Análise · 27/12/2026
 
 - Resultados primários calculados com os três zeros. Sensibilidade de B1 e B3 separada da análise principal.

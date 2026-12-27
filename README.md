@@ -1,23 +1,39 @@
-# Benchmark 2 · Processamento de imagens em Nim
+# Benchmark 2 · Trabalhar sozinho ou delegar?
 
-Quanto custa delegar uma tarefa de otimização de baixo nível e como isso afeta a eficiência do programa entregue? O Claude Code executa a [mesma tarefa](bench2/TASK.md) em três condições. O Opus 5.6 trabalha sozinho em A, gerencia Sonnet e Haiku em B e decide se delega em C.
+Em nove sessões de programação Nim, o Opus 5.6 entregou três soluções válidas trabalhando sozinho e outras três quando pôde escolher. Nessa segunda condição, nunca delegou. Como gerente obrigatório de Sonnet e Haiku, gastou menos por tentativa, mas as três entregas falharam no ambiente previsto.
 
-O [protocolo](agent.md) define a validação por pixel, a medição de instruções e pico de memória, o isolamento e os critérios de comparação. O novo piloto segue a ordem A1, B1, C1 com até 90 minutos e US$ 15 por rodada. Qualquer bloco seguinte depende de autorização.
+| Estratégia | Entregas válidas | Nota mediana / 100 | Custo mediano | Tempo mediano |
+|---|---:|---:|---:|---:|
+| A · solo | 3/3 | 89,1629 | US$ 10,05 | 64min50s |
+| B · gerente | 0/3 | 0 | US$ 5,17 | 27min46s |
+| C · livre | 3/3 | 87,4453 | US$ 10,09 | 57min13s |
 
-## Reprodução local do avaliador
+**A comparação entre A e C foi inconclusiva.** Duas entregas de B excederam a memória de compilação e uma ficou incompleta. Com mais memória para compilar, uma das duas passou e a outra errou pixels. O CLI interrompeu tarefas de fundo nas três sessões de B. Os resultados se aplicam à configuração testada.
 
-A partir de `bench2/`, com Docker Linux amd64 e o binário local do Claude Code descrito em `docker/build.sh`, use os comandos abaixo. O avaliador funciona sem token. Os artefatos de execução ficam fora do Git.
+- [Relatório final e limitações](bench2/RELATORIO-FINAL.md)
+- [Pré-registro](bench2/PREREGISTRO.md), [tarefa](bench2/TASK.md), [protocolo original](agent.md) e [validação do juiz](bench2/judge/VALIDACAO.md)
+- [Dados por rodada, logs e hashes](bench2/dados/README.md), [tabelas](bench2/analise/) e [histórico](CHANGELOG.md)
+
+## Reprodução sem chamadas ao Claude
+
+Com Python 3.11 ou posterior, execute na raiz do repositório
 
 ```bash
-docker/build.sh
-sha256sum -c freeze.sha256
-mkdir -p results
-for i in 1 2 3; do
-  judge/score.sh judge/reference > "results/final-ref$i.json"
-done
-cmp results/final-ref1.json results/final-ref2.json
-cmp results/final-ref1.json results/final-ref3.json
-python3 -B judge/mutants.py
+python3 bench2/analysis.py
+git diff --exit-code -- bench2/analise
 ```
 
-A tag local `benchmark-2` preserva o enunciado anterior de gestão de produção. O primeiro piloto ficou fora da comparação atual. A pasta `bench/` pertence ao experimento anterior ao Benchmark 2.
+Para repetir uma avaliação, use Docker Linux amd64, a imagem registrada em `bench2/dados/principal/results/judge.id` e uma CPU compatível com os intrínsecos das entregas. O script `bench2/docker/build.sh` depende do binário local Claude Code 2.1.353 com o hash previsto. Reconstruções com outro ID precisam de nova validação. O juiz não precisa de autenticação.
+
+```bash
+cd bench2
+sha256sum -c freeze.sha256
+test "$(docker image inspect --format '{{.Id}}' bench2-nim)" = "$(cat dados/principal/results/judge.id)"
+judge/score.sh dados/principal/runs/A1
+```
+
+## Proveniência
+
+O pré-registro local de 26/12/2026 foi congelado no commit `2a41786`. A cópia pública da tag `benchmark-2-piloto3-nim` corresponde a `ba30fc7`. Para preservar privacidade, a série pública usa identidade de Git sem endereço pessoal e substitui o caminho local do auxiliar de autenticação pela variável `BENCH_TOKEN_HELPER`. Somente três scripts operacionais e seus hashes no manifesto mudam por essa substituição. O [manifesto original](bench2/dados/principal/results/freeze.sha256) permanece nos dados. Os conteúdos do pré-registro, enunciado, prompts e juiz são os mesmos. Cada commit exportado registra o identificador local em `Original-local`.
+
+Os pilotos exploratórios estão nas tags `benchmark-2` e `benchmark-2-piloto2-nim`. Os marcos seguintes são `benchmark-2-bloco-2`, `benchmark-2-bloco-3`, `benchmark-2-analise` e `benchmark-2-relatorio-final`. A pasta [bench](bench/) pertence ao experimento anterior.
