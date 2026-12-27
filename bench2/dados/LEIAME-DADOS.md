@@ -83,6 +83,10 @@ Os [controles posteriores à crítica](completo/controles.json) trazem build (sa
 | Integridade | TSV com caminho na série, SHA-256 original e público e bytes. freeze.sha256 registra arquivos do protocolo | [Gestão](piloto1/hashes-piloto1.tsv) · [Nim antigo](piloto2/hashes-piloto2.tsv) · [Bloco 1](principal/hashes-1.tsv) · [2](principal/hashes-2.tsv) · [3](principal/hashes-3.tsv) · [C2](interrupcoes/C2/hashes.tsv) · [Sensibilidade](sensibilidade/hashes.tsv) · [Manifesto original](principal/results/freeze.sha256) |
 | Extratos derivados | Representações para leitura e auditoria. Não são rodadas adicionais | [Fontes do relatório](completo/) · [Análise principal](../analise/) |
 
+## Revisão editorial posterior
+
+As revisões não são sessões de programação. Consulte o [primeiro JSON](../revisao/claude-critica.json), o [segundo JSON](../revisao/claude-critica-2.json), os [prompts e pareceres](../revisao/) e a [contabilidade separada](completo/revisoes.json). Os JSON originais guardam o texto result, total_cost_usd, modelUsage e duration_ms. A saída Markdown é o conteúdo literal de result.
+
 ## Dicionário dos CSVs
 
 ### sessoes.csv

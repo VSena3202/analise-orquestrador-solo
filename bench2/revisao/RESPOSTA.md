@@ -35,3 +35,36 @@ A [primeira crítica](CRITICA-CLAUDE.md) examinou a versão [6f57e83](https://gi
 ## Rastreabilidade da revisão
 
 O Claude Code 2.1.353 do host executou Opus 5.6 com esforço alto em sessão nova, sem subagentes, sem histórico privado e sem escrita na árvore avaliada. O diretório de trabalho foi uma exportação Git montada somente para leitura por Bubblewrap, com área efêmera separada para o CLI. O processo externo capturou o JSON. O texto Markdown corresponde literalmente ao campo result, sem edição editorial. O [primeiro pedido](PROMPT.md) e a [resposta em JSON](claude-critica.json) permitem conferir escopo e custo. O parecer não reproduziu as medições de máquina. Os controles posteriores foram executados pelo operador, no juiz isolado, sem nova participação de modelos na implementação.
+
+## Segunda rodada
+
+O [segundo parecer](CRITICA-CLAUDE-2.md) examinou a versão [bf4a299](https://github.com/VSena3202/analise-orquestrador-solo/blob/bf4a299330a4aae02e53e29510bc5aa614e50da3/bench2/RELATORIO-COMPLETO.md) em outra sessão nova, com o [pedido de verificação curta](PROMPT-2.md). Considerou resolvido o achado crítico e confirmou as contas das correções, sem reproduzir as compilações. A segunda rodada encontrou três pendências menores.
+
+1. **Menor · aceito. Contextos no resumo.** O [resumo](../RELATORIO-FINAL.md) agora identifica as diferenças de ferramentas e contexto, com ligação à tabela do relatório completo. Os [dados de entrada](../dados/completo/sessoes.json) sustentam a ressalva.
+2. **Menor · aceito. B3 ainda estava em validação.** Atualizei o [README](../../README.md) e o resumo. Diferenciei os módulos provisórios em B2 da compilação em andamento em [B3](../dados/principal/logs/B3.jsonl#L770). O erro posterior de pixels é da versão salva.
+3. **Menor · aceito. Histórico e navegação.** Registrei a revisão no [CHANGELOG](../../CHANGELOG.md) e vinculei os pareceres e esta resposta ao README e ao resumo.
+
+### Resultado consolidado
+
+| Rodada | Críticos | Importantes | Menores | Aceitos | Em parte | Rejeitados |
+|---|---:|---:|---:|---:|---:|---:|
+| Primeira | 1 | 9 | 3 | 10 | 3 | 0 |
+| Segunda | 0 | 0 | 3 | 3 | 0 | 0 |
+| Total | 1 | 9 | 6 | 13 | 3 | 0 |
+
+O veredito sobre o crítico não foi contado como novo achado. Todas as aceitações parciais produziram mudanças. A classificação reflete a decisão editorial sobre cada item, sem votação entre modelos.
+
+### Custo e ambiente
+
+As duas execuções usaram Claude Code 2.1.353 no host, modelo claude-opus-5-6, esforço alto, com Read, Grep, Glob e Bash na árvore pública somente para leitura. Edit, Write, WebSearch, WebFetch e Agent foram bloqueados. As sessões não tiveram acesso ao histórico Git. Foram aplicados tetos de segurança de US$ 32 e US$ 12 para as chamadas editoriais. Nenhum foi atingido.
+
+| Fonte | US$ estimados |
+|---|---:|
+| [Série desde o piloto de gestão até o encerramento original](../analise/orcamento.csv) | 99,56826623 |
+| [Primeira crítica](claude-critica.json) | 3,3281858 |
+| [Segunda crítica](claude-critica-2.json) | 1,0460978 |
+| Revisões somadas | 4,3742836 |
+| Acumulado sob o teto de US$ 150 | 103,94254983 |
+| Saldo | 46,05745017 |
+
+As medições complementares do juiz não chamaram o Claude. Essa contabilidade não inclui custos de infraestrutura, o trabalho do operador ou o benchmark de chat. [Conferência de custos e integridade dos pareceres](../dados/completo/revisoes.json).

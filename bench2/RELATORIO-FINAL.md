@@ -4,9 +4,11 @@
 
 **Nesta configuração, as três sessões do gerente sofreram um corte interno de espera que não constava do protocolo. Nenhuma entrega passou. Solo e livre tiveram três acertos cada e a comparação entre eles foi inconclusiva.**
 
+[Crítica do Claude](revisao/CRITICA-CLAUDE.md) · [Segunda revisão](revisao/CRITICA-CLAUDE-2.md) · [Respostas e orçamento atualizado](revisao/RESPOSTA.md)
+
 ## O que foi comparado
 
-Queríamos saber se um modelo forte consegue produzir código melhor ou mais barato dirigindo modelos menores. Cada sessão começou em uma pasta vazia, sem receber soluções anteriores. O mesmo Opus 5.6 com esforço médio teve três instruções diferentes.
+Queríamos saber se um modelo forte consegue produzir código melhor ou mais barato dirigindo modelos menores. Cada sessão começou em uma pasta vazia, sem receber soluções anteriores. Além de instruções diferentes, o Opus 5.6 com esforço médio recebeu [conjuntos de ferramentas e contextos distintos](RELATORIO-COMPLETO.md#o-que-mais-mudou-entre-variantes).
 
 | Variante | Regra de trabalho |
 |---|---|
@@ -99,7 +101,7 @@ Repeti somente o julgamento de B1 e B3, sem novas chamadas ao Claude ou ediçõe
 | [B1](dados/sensibilidade/results/B1/sensitivity.json) | 0 | 42/42 | 80,1944 | Compilou e passou também nos cinco perfis |
 | [B3](dados/sensibilidade/results/B3/sensitivity.json) | 0 | 39/42 | 0 | Compilou, mas errou a distância Manhattan no exemplo, em 5-strides e em distance-saturation |
 
-B1 entregou um programa funcional que a configuração original impediu de testar. Em B3, mais memória revelou defeitos adicionais. Mesmo substituindo hipoteticamente os resultados dos dois casos, B teria uma entrega válida em três e mediana zero. É uma verificação pontual, com uma recompilação por projeto, sem estimar a probabilidade de falha do compilador.
+B1 entregou um programa funcional que a configuração original impediu de testar. Em B3, mais memória revelou erros na distância Manhattan. A operação ainda estava em validação quando a tarefa de fundo foi interrompida. Mesmo substituindo hipoteticamente os resultados dos dois casos, B teria uma entrega válida em três e mediana zero. É uma verificação pontual, com uma recompilação por projeto, sem estimar a probabilidade de falha do compilador.
 
 ### Custo por ponto e por entrega válida
 
@@ -136,7 +138,7 @@ O operador sabia a ordem. O juiz automático recebeu os fontes sem rótulo da va
 
 A única repetição foi a [interrupção de C2](dados/interrupcoes/C2/README.md). A API rejeitou a sessão por esgotamento da cota de cinco horas. O diagnóstico revelou a mensagem de compilação da entrega parcial antes do fechamento do bloco. A rejeição documentada justificou a repetição em pasta vazia após renovação. O custo parcial ficou no orçamento, fora dos agregados das nove sessões. A partir dali o lançador aguardou a renovação quando a utilização prévia da janela já alcançava 40%. As esperas podem introduzir diferenças de horário e carga. Nenhuma sessão foi repetida por nota baixa ou falta de memória.
 
-O [orçamento acumulado](analise/orcamento.csv) foi **US$ 99,5683 de US$ 150**. Foram US$ 7,1945 e US$ 11,5942 nos pilotos com preparação, US$ 77,3224 nas nove sessões, US$ 0,0809 no pré-teste atual e US$ 3,3763 na tentativa interrompida. Não houve renovação paga. Restaram US$ 50,43. Uma nova família balanceada não cabia com segurança nesse saldo, considerando o custo observado das nove sessões e o teto nominal de US$ 135 para outras nove.
+O [orçamento acumulado antes da revisão](analise/orcamento.csv) foi **US$ 99,5683 de US$ 150**. Foram US$ 7,1945 e US$ 11,5942 nos pilotos com preparação, US$ 77,3224 nas nove sessões, US$ 0,0809 no pré-teste atual e US$ 3,3763 na tentativa interrompida. Não houve renovação paga. Restaram US$ 50,43. Uma nova família balanceada não cabia com segurança nesse saldo, considerando o custo observado das nove sessões e o teto nominal de US$ 135 para outras nove.
 
 ## Limites da conclusão e decisão prática
 

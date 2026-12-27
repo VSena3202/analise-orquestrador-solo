@@ -1,5 +1,13 @@
 # Histórico do Benchmark 2
 
+## Revisão adversarial e relatório completo · 27/12/2026
+
+- Branch analise-exploratoria a partir da versão pública de main. [Relatório completo](bench2/RELATORIO-COMPLETO.md), [índice dos dados](bench2/dados/LEIAME-DADOS.md), quatro CSVs e gerador.
+- [Parecer adversarial](bench2/revisao/CRITICA-CLAUDE.md), [segunda revisão](bench2/revisao/CRITICA-CLAUDE-2.md) e [decisões por achado](bench2/revisao/RESPOSTA.md).
+- Turnos de B corrigidos pela soma de segmentos. Adicionada a coluna assincrona, detalhada a espera de fundo do CLI e retirada a preferência por A sobre C.
+- Controles exploratórios de B1 com e sem LTO e de C3 por quadro. Nenhuma mudança nas notas, nos registros originais ou no pré-registro.
+- Marco anotado benchmark-2-relatorio-completo, sem atualização da branch main.
+
 ## Relatório final · 27/12/2026
 
 - Relatório, resumo, limites de interpretação e instruções de reprodução.

@@ -70,3 +70,22 @@ write('variantes.json',summary)
 files=['TASK.md','PREREGISTRO.md','judge/VALIDACAO.md','extra-A.txt','extra-B.txt',
        'extra-C.txt','agents-b.json','agents-c.json','../bench/results/RELATORIO.md']
 write('documentos.json',{name:(root/name).read_text().splitlines() for name in files})
+
+# Mantém a contabilidade posterior separada das sessões experimentais.
+import csv
+from decimal import Decimal
+reviews=[]
+for suffix in ('','-2'):
+    f=root/'revisao'/('claude-critica'+suffix+'.json')
+    response=json.loads(f.read_text(),parse_float=Decimal)
+    md=f.with_name('CRITICA-CLAUDE'+suffix+'.md')
+    assert md.read_bytes()==response['result'].encode('utf-8') and not response['is_error']
+    reviews.append(dict(fonte=f.name,modelos=list(response['modelUsage']),
+                        usd=str(response['total_cost_usd']),duracao_ms=response['duration_ms']))
+with (root/'analise/orcamento.csv').open() as stream:
+    prior_usd=sum(Decimal(r['usd']) for r in csv.DictReader(stream))
+editorial=sum(Decimal(r['usd']) for r in reviews)
+assert prior_usd+editorial<=150
+write('revisoes.json',dict(pareceres=reviews,anterior_usd=str(prior_usd),
+                           revisao_usd=str(editorial),total_usd=str(prior_usd+editorial),
+                           teto_usd=150,versao_cli='2.1.353'))

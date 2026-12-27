@@ -4,7 +4,7 @@
 
 [Resumo](RELATORIO-FINAL.md) · [Pré-registro](PREREGISTRO.md) · [Índice dos dados](dados/LEIAME-DADOS.md) · [CSVs](dados/tabelas/) · [Tabelas reproduzíveis](analise/)
 
-[Primeiro parecer adversarial](revisao/CRITICA-CLAUDE.md) · [Resposta ponto a ponto e mudanças](revisao/RESPOSTA.md)
+[Primeiro parecer adversarial](revisao/CRITICA-CLAUDE.md) · [Segunda revisão](revisao/CRITICA-CLAUDE-2.md) · [Resposta ponto a ponto e mudanças](revisao/RESPOSTA.md)
 
 As três falhas não são evidências independentes de incapacidade técnica. Há um mecanismo operacional comum e diferentes obstáculos observáveis. Um programa funcionou quando ganhou mais memória para compilar. Outro ainda continha rotinas provisórias que escreviam zeros. O terceiro ainda estava em desenvolvimento quando foi interrompido e o juiz só conseguiu testar seus pixels com mais memória para compilar. Os três sofreram interrupções de tarefas em segundo plano. Assim, a experiência mede o que foi entregue pela combinação de modelos, instruções, limites e ferramenta. O efeito isolado de delegar continua em aberto. [Sessões](dados/completo/sessoes.json) · [Sensibilidade](dados/sensibilidade/results/)
 
@@ -406,7 +406,7 @@ O operador sabia a ordem. O juiz automático recebeu os fontes sem rótulo da va
 
 A única repetição foi a [interrupção de C2](dados/interrupcoes/C2/README.md). A API rejeitou a sessão por esgotamento da cota de cinco horas. O diagnóstico revelou a mensagem de compilação da entrega parcial antes do fechamento do bloco. A rejeição documentada justificou a repetição em pasta vazia após renovação. O custo parcial ficou no orçamento, fora dos agregados das nove sessões. A partir dali o lançador aguardou a renovação quando a utilização prévia da janela já alcançava 40%. As esperas podem introduzir diferenças de horário e carga. Nenhuma sessão foi repetida por nota baixa ou falta de memória.
 
-O [orçamento acumulado](analise/orcamento.csv) foi **US$ 99,5683 de US$ 150**. Foram US$ 7,1945 e US$ 11,5942 nos pilotos com preparação, US$ 77,3224 nas nove sessões, US$ 0,0809 no pré-teste atual e US$ 3,3763 na tentativa interrompida. Não houve renovação paga. Restaram US$ 50,43. Uma nova família balanceada não cabia com segurança nesse saldo, considerando o custo observado das nove sessões e o teto nominal de US$ 135 para outras nove.
+O [orçamento acumulado antes da revisão](analise/orcamento.csv) foi **US$ 99,5683 de US$ 150**. Foram US$ 7,1945 e US$ 11,5942 nos pilotos com preparação, US$ 77,3224 nas nove sessões, US$ 0,0809 no pré-teste atual e US$ 3,3763 na tentativa interrompida. Não houve renovação paga. Restaram US$ 50,43. Uma nova família balanceada não cabia com segurança nesse saldo, considerando o custo observado das nove sessões e o teto nominal de US$ 135 para outras nove.
 
 ## Limites da conclusão e decisão prática
 
@@ -420,6 +420,12 @@ A comparação de B com A combina a divisão de trabalho, modelos menores, gest�
 ### Fontes do orçamento e fronteira contábil
 
 O orçamento acima cobre o Benchmark 2 até o fechamento original. Os lançamentos estão em [gestão](dados/piloto1/results/), [piloto Nim](dados/piloto2/results/), [série principal](dados/principal/results/) e [tentativa excluída](dados/interrupcoes/C2/results/C2/metrics.json). Em cada série somam-se os campos total_cost_usd de metrics.json e do último registro em preflight.txt. O benchmark anterior fica fora. A revisão editorial posterior tem contabilidade adicional e não muda o custo por sessão. O teto autorizado é US$ 150 para o conjunto desde o piloto de gestão, incluindo revisão. A [planilha de origem](analise/orcamento.csv) permite refazer a soma antes da revisão.
+
+### Confronto posterior por Claude
+
+Em duas sessões novas do Claude Code 2.1.353 no host, Opus 5.6 com esforço alto recebeu cópias públicas somente para leitura. O [primeiro parecer](revisao/CRITICA-CLAUDE.md) identificou o limite interno omitido, o erro na contagem de turnos e interpretações fortes demais. O [segundo parecer](revisao/CRITICA-CLAUDE-2.md) considerou o ponto crítico resolvido. Suas três ressalvas menores foram incorporadas. A [resposta editorial](revisao/RESPOSTA.md) explica cada decisão. A revisão não reexecutou o programa. O operador mediu os controles complementares independentemente.
+
+O gasto das revisões somou US$ 4,3743. Com o estudo desde o piloto de gestão, o total atualizado é **US$ 103,9425**, com saldo de US$ 46,0575. Valores calculados sem arredondar os subtotais. [Registro e fontes da revisão](dados/completo/revisoes.json)
 
 ### Ameaças adicionais à validade
 
