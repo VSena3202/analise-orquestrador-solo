@@ -1,0 +1,113 @@
+{
+  "A": {
+    "nota": {
+      "min": 88.6908,
+      "mediana": 89.1629,
+      "max": 89.4891
+    },
+    "usd": {
+      "min": 9.779223400000003,
+      "mediana": 10.049058400000002,
+      "max": 10.347868000000002
+    },
+    "segundos": {
+      "min": 3788.679,
+      "mediana": 3890.372,
+      "max": 4274.824
+    },
+    "turnos": {
+      "min": 63,
+      "mediana": 68,
+      "max": 77
+    },
+    "delegacoes": {
+      "min": 0,
+      "mediana": 0,
+      "max": 0
+    },
+    "nim": {
+      "min": 1729,
+      "mediana": 1788,
+      "max": 1988
+    },
+    "testes": {
+      "min": 334,
+      "mediana": 343,
+      "max": 381
+    }
+  },
+  "B": {
+    "nota": {
+      "min": 0,
+      "mediana": 0,
+      "max": 0
+    },
+    "usd": {
+      "min": 5.0699917150000005,
+      "mediana": 5.172270125000001,
+      "max": 7.877490635
+    },
+    "segundos": {
+      "min": 1424.552,
+      "mediana": 1665.868,
+      "max": 3722.169
+    },
+    "turnos": {
+      "min": 2,
+      "mediana": 7,
+      "max": 8
+    },
+    "delegacoes": {
+      "min": 6,
+      "mediana": 8,
+      "max": 9
+    },
+    "nim": {
+      "min": 1122,
+      "mediana": 1984,
+      "max": 2104
+    },
+    "testes": {
+      "min": 1062,
+      "mediana": 1314,
+      "max": 1316
+    }
+  },
+  "C": {
+    "nota": {
+      "min": 69.1373,
+      "mediana": 87.4453,
+      "max": 88.7574
+    },
+    "usd": {
+      "min": 8.473992800000003,
+      "mediana": 10.089937400000002,
+      "max": 10.4625646
+    },
+    "segundos": {
+      "min": 3123.292,
+      "mediana": 3432.636,
+      "max": 4636.888
+    },
+    "turnos": {
+      "min": 56,
+      "mediana": 63,
+      "max": 78
+    },
+    "delegacoes": {
+      "min": 0,
+      "mediana": 0,
+      "max": 0
+    },
+    "nim": {
+      "min": 1697,
+      "mediana": 1932,
+      "max": 1982
+    },
+    "testes": {
+      "min": 360,
+      "mediana": 365,
+      "max": 399
+    }
+  }
+}

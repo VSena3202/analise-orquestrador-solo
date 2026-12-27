@@ -1,0 +1,134 @@
+{
+  "A1": {
+    "cost": 0.9988578000000001,
+    "seconds": 343.1869999999981,
+    "budget": 10,
+    "models": {
+      "claude-opus-5-6": {
+        "costUSD": 0.9988578000000001,
+        "inputTokens": 16,
+        "outputTokens": 29158,
+        "cacheReadInputTokens": 311249,
+        "cacheCreationInputTokens": 44173
+      }
+    },
+    "nota": 95
+  },
+  "A2": {
+    "cost": 1.0107321999999999,
+    "seconds": 329.20300000000134,
+    "budget": 10,
+    "models": {
+      "claude-opus-5-6": {
+        "costUSD": 1.0107321999999999,
+        "inputTokens": 20,
+        "outputTokens": 27842,
+        "cacheReadInputTokens": 433861,
+        "cacheCreationInputTokens": 45880
+      }
+    },
+    "nota": 95
+  },
+  "A3": {
+    "cost": 0.9333605999999999,
+    "seconds": 316.9529999999977,
+    "budget": 10,
+    "models": {
+      "claude-opus-5-6": {
+        "costUSD": 0.9333605999999999,
+        "inputTokens": 14,
+        "outputTokens": 27824,
+        "cacheReadInputTokens": 252643,
+        "cacheCreationInputTokens": 40787
+      }
+    },
+    "nota": 95
+  },
+  "B1": {
+    "cost": 1.3429498750000004,
+    "seconds": 864.0779999999977,
+    "budget": 10,
+    "models": {
+      "claude-opus-5-6": {
+        "costUSD": 0.6670326000000001,
+        "inputTokens": 24,
+        "outputTokens": 10892,
+        "cacheReadInputTokens": 312323,
+        "cacheCreationInputTokens": 48329
+      },
+      "claude-sonnet-5-6": {
+        "costUSD": 0.6383777,
+        "inputTokens": 32,
+        "outputTokens": 40642,
+        "cacheReadInputTokens": 373687,
+        "cacheCreationInputTokens": 77810
+      },
+      "claude-haiku-5-5": {
+        "costUSD": 0.037539575,
+        "inputTokens": 20,
+        "outputTokens": 53569,
+        "cacheReadInputTokens": 191795,
+        "cacheCreationInputTokens": 70681
+      }
+    },
+    "nota": 95
+  },
+  "B2": {
+    "cost": 1.241068725,
+    "seconds": 600.094000000001,
+    "budget": 10,
+    "models": {
+      "claude-opus-5-6": {
+        "costUSD": 0.6893524,
+        "inputTokens": 28,
+        "outputTokens": 12629,
+        "cacheReadInputTokens": 390262,
+        "cacheCreationInputTokens": 44826
+      },
+      "claude-sonnet-5-6": {
+        "costUSD": 0.5164989,
+        "inputTokens": 26,
+        "outputTokens": 33735,
+        "cacheReadInputTokens": 261094,
+        "cacheCreationInputTokens": 61195
+      },
+      "claude-haiku-5-5": {
+        "costUSD": 0.035217425,
+        "inputTokens": 22,
+        "outputTokens": 49149,
+        "cacheReadInputTokens": 240710,
+        "cacheCreationInputTokens": 65869
+      }
+    },
+    "nota": 95
+  },
+  "B3": {
+    "cost": 1.2612681550000002,
+    "seconds": 865.9219999999987,
+    "budget": 10,
+    "models": {
+      "claude-opus-5-6": {
+        "costUSD": 0.7801062,
+        "inputTokens": 26,
+        "outputTokens": 14029,
+        "cacheReadInputTokens": 408111,
+        "cacheCreationInputTokens": 52225
+      },
+      "claude-sonnet-5-6": {
+        "costUSD": 0.371502,
+        "inputTokens": 12,
+        "outputTokens": 26688,
+        "cacheReadInputTokens": 89780,
+        "cacheCreationInputTokens": 38248
+      },
+      "claude-haiku-5-5": {
+        "costUSD": 0.109659955,
+        "inputTokens": 64,
+        "outputTokens": 141512,
+        "cacheReadInputTokens": 1497368,
+        "cacheCreationInputTokens": 191391
+      }
+    },
+    "nota": 95
+  }
+}
