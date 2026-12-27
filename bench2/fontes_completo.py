@@ -31,7 +31,13 @@ for p in sorted((root/'dados/principal/results').glob('??/lines.json')):
             row['Ir']=sum(v['Ir'] for v in data['profiles']) if data['profiles'] else None
         if kind=='metrics':
             row['usd']=data['total_cost_usd']
-            row['turnos']=data['num_turns']
+            row['turnos_ultimo']=data['num_turns']
+            row['turnos']=0
+            u=data['modelUsage']['claude-opus-5-6']
+            row['cache_1h']=u['cacheCreationEphemeral1hInputTokens']
+            estimate=(4*u['inputTokens']+20*u['outputTokens']+8*row['cache_1h']+0.2*u['cacheReadInputTokens'])/1e6
+            assert abs(estimate-u['costUSD'])<1e-8
+            row['usd_cache_hipotetico']=data['total_cost_usd']-3*row['cache_1h']/1e6
             row['delegacoes']=data['delegations']
         if kind=='timing':row['segundos']=data['elapsed_s']
         if kind=='delegations':row['tarefas']=[[x['agent'],x['description']] for x in data]
@@ -42,6 +48,13 @@ for p in sorted((root/'dados/principal/results').glob('??/lines.json')):
     log=root/'dados/principal/logs'/(n+'.jsonl')
     for i,line in enumerate(log.read_text().splitlines(),1):
         e=json.loads(line)
+        if e['type']=='result':
+            row['turnos']+=e['num_turns']
+        if e.get('subtype')=='init':
+            row['ferramentas']=e['tools']
+        if e['type']=='assistant' and 'contexto_inicial' not in row:
+            u=e['message']['usage']
+            row['contexto_inicial']=sum(u[k] for k in ('input_tokens','cache_creation_input_tokens','cache_read_input_tokens'))
         if e.get('subtype')=='task_notification' and e.get('status')=='stopped' and e.get('summary') in [d for _,d in row['tarefas']]:
             row['interrompidas'].append([i,e['summary']])
 write('sessoes.json',allrows)

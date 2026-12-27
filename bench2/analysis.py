@@ -25,7 +25,9 @@ for n in 'A1 B1 C1 B2 C2 A2 C3 A3 B3'.split():
     valid=score['score']>0
     assert not valid or (len(score['cases'])==42 and set(score['cases'].values())=={'ok'} and len(score['profiles'])==5)
     data[n]=dict(sessao=n,nota=score['score'],valida=int(valid),usd=m['total_cost_usd'],
-                 segundos=timing['elapsed_s'],delegacoes=m['delegations'],turnos=m['num_turns'],
+                 segundos=timing['elapsed_s'],delegacoes=m['delegations'],turnos=sum(
+                     e['num_turns'] for e in map(json.loads,(base.parent/'logs'/(n+'.jsonl')).read_text().splitlines())
+                     if e['type']=='result'),
                  pico_bytes=score.get('peak_bytes'),memoria=score.get('memory_points'),
                  Ir=sum(p['Ir'] for p in score['profiles']) if valid else None,
                  empate='/'.join(score['policies']['2']) if len(score['policies']['2'])==1 else None,
@@ -61,6 +63,7 @@ write('exploratorio-custos',costs)
 for n,row in data.items():
     events=[json.loads(line,parse_float=D) for line in (base.parent/'logs'/(n+'.jsonl')).read_text().splitlines()]
     results=[e for e in events if e['type']=='result']
+    assert row['turnos']==len(results)+sum(e['type']=='user' and not e.get('parent_tool_use_id') for e in events)
     assert results[-1]['total_cost_usd']==row['usd'] and not results[-1]['is_error']
     assert len(read(base/n/'delegations.json'))==row['delegacoes']
     if row['valida']:

@@ -1,48 +1,48 @@
-serie,sessao,tentativa,id,agente,modelo,escopo,usd,tokens,duracao_ms,intervalo_s,status,interrompida,linha_log
-piloto1,B1,1,toolu_01FAxp5nJZ4USz8c51qqkMKr,haiku-dev,claude-haiku-5-5,"SPEC, run.sh, README e requisitos",,24808,66629,66.359,completed,0,146
-piloto1,B1,1,toolu_018pVymfTW2qyrYwi3zeLpro,sonnet-dev,claude-sonnet-5-6,"Fundação: core, esquema, idempotência",,42716,186557,186.305,completed,0,177
-piloto1,B1,1,toolu_018S4ApbZgdHMw5NLLtjt87q,sonnet-dev,claude-sonnet-5-6,"M1, M2 e M8",,55542,214431,214.413,completed,0,294
-piloto1,B1,1,toolu_01YbY4doN7iajA3cteTETprm,sonnet-dev,claude-sonnet-5-6,M3 e M4,,54879,298601,298.588,completed,0,341
-piloto1,B1,1,toolu_01Tzj6uFDhMF63YVwwragGEp,sonnet-dev,claude-sonnet-5-6,"M5, M6 e M7",,63880,376653,376.644,completed,0,362
-piloto1,B1,1,toolu_01HETW1HE43ABezkSTJLQtYF,haiku-dev,claude-haiku-5-5,Corrigir README,,6942,7445,7.433,completed,0,407
-piloto2,B1,1,toolu_01EpSZTVp2WX6U7rKWEph7LS,sonnet-dev,claude-sonnet-5-6,"Fundação: SIMD, E/S, main",,84723,1721465,1721.231,completed,0,534
-piloto2,B1,1,toolu_017Qet89UoAXDSNm6L8xzRK6,haiku-dev,claude-haiku-5-5,Suíte de testes Python,,130228,1597100,1596.877,completed,0,506
-piloto2,B1,1,toolu_013hCoMmc4RVpCueuRGXGcyx,sonnet-dev,claude-sonnet-5-6,Op2: média em janela,,106228,905737,905.731,completed,0,749
-piloto2,B1,1,toolu_014TCsavXdsr8JJ5BLhosa6r,sonnet-dev,claude-sonnet-5-6,Op3 Sobel e Op4 contraste,,104524,1514910,1514.908,completed,0,807
-piloto2,B1,1,toolu_01BvybvW81WecVm6dV2WsGdD,haiku-dev,claude-haiku-5-5,README e limpeza,,24398,21753,21.748,completed,0,868
-piloto2,B1,1,toolu_01MiTwLcC4VT9zD6NZLKzFQf,haiku-dev,claude-haiku-5-5,Corrigir duas frases do README,,8710,8760,8.75,completed,0,909
-principal,B1,1,toolu_019Df87GrY7hFhpjBTaogaFZ,sonnet-dev,claude-sonnet-5-6,"Fundação: main, io, simd",,33865,208908,208.635,completed,0,284
-principal,B1,1,toolu_014Z12Rf7oAzdnPQhRqsftkW,haiku-dev,claude-haiku-5-5,Testes e medição em Python,,86715,861128,851.112,completed,0,757
-principal,B1,1,toolu_01PSdAuCL7C9U9yZDarqsREe,sonnet-dev,claude-sonnet-5-6,Op 1 desfiltro em frente de onda,,79855,1720256,1720.244,completed,0,1084
-principal,B1,1,toolu_01Nce4qXLHk2pc5PNoo7zqKz,sonnet-dev,claude-sonnet-5-6,Op 2 média de janela AVX2,,140409,2306420,2306.418,completed,0,1133
-principal,B1,1,toolu_01QN3ytbPdTHAURUbBZvytrH,sonnet-dev,claude-sonnet-5-6,Op 3 Sobel por somas 2x2,,57202,388644,388.634,completed,0,554
-principal,B1,1,toolu_014vU7AktPS3ARXgJebpsC2a,sonnet-dev,claude-sonnet-5-6,Op 4 máx-mín van Herk AVX2,,95002,1960097,1960.1,completed,0,1105
-principal,B1,1,toolu_014tKWA4zGrGWejht7iCm9bv,sonnet-dev,claude-sonnet-5-6,Op 5 distância Manhattan AVX2,,77724,1091755,1091.741,completed,0,956
-principal,B1,1,toolu_01XG8ZDsHJdqDrB7yAUhTqsw,sonnet-dev,claude-sonnet-5-6,Op 2 segunda rodada,,,,613.089,stopped,1,1313
-principal,B1,1,toolu_01VGR8CPEK23GTuN1bNf8W6w,sonnet-dev,claude-sonnet-5-6,Reduzir pico de memória,,,,602.039,stopped,1,1316
-principal,B2,1,toolu_01AkzCthWn3LMgkGBBCUH4ay,sonnet-dev,claude-sonnet-5-6,"Fundação: SIMD, E/S, main",,30842,583292,582.89,completed,0,469
-principal,B2,1,toolu_01PZ6U5FxNqtxgevwp8RdvWF,haiku-dev,claude-haiku-5-5,Referência Python e testes,,87938,563642,563.235,completed,0,463
-principal,B2,1,toolu_01X4Vv6gjsiidDRVN8euitDH,sonnet-dev,claude-sonnet-5-6,Op 1: reconstrução em wavefront,,,,654.038,stopped,1,845
-principal,B2,1,toolu_01Y5cFrFUTcSugaLtW4LbG85,sonnet-dev,claude-sonnet-5-6,Op 2: média de janela,,,,634.631,stopped,1,848
-principal,B2,1,toolu_01QLE9cxjsJZnYKCoEiZPf6N,sonnet-dev,claude-sonnet-5-6,Op 3 Sobel e op 4 contraste,,,,618.115,stopped,1,851
-principal,B2,1,toolu_01PMWFJRBrZ82rHB8JhsaSiH,sonnet-dev,claude-sonnet-5-6,Op 5: distância Manhattan,,,,601.337,stopped,1,854
-principal,B3,1,toolu_01CjDFNY7BM91HbCrfLjKp9q,sonnet-dev,claude-sonnet-5-6,"Base: main, E/S, SIMD",,29348,143297,143.011,completed,0,314
-principal,B3,1,toolu_01G1DwmeJQGpRG3icocFjj6N,haiku-dev,claude-haiku-5-5,"Testes, referência e medição",,,,1006.279,stopped,1,816
-principal,B3,1,toolu_01E8kmc1p6j5n58rGvneow6U,sonnet-dev,claude-sonnet-5-6,op1 wavefront SIMD,,,,857.996,stopped,1,819
-principal,B3,1,toolu_01WXZewXAac5bqNbCFbK4Adu,sonnet-dev,claude-sonnet-5-6,op2 média SIMD,,,,835.301,stopped,1,822
-principal,B3,1,toolu_015xQ93zwHniidbC6zYY8jUN,sonnet-dev,claude-sonnet-5-6,op3 Sobel SIMD,,45433,190854,190.849,completed,0,473
-principal,B3,1,toolu_01AGVSEPH1g7QBV929Q7Buxf,sonnet-dev,claude-sonnet-5-6,op4 contraste SIMD,,,,803.81,stopped,1,825
-principal,B3,1,toolu_01HDfY2XdX51NCW2ACfTKYst,sonnet-dev,claude-sonnet-5-6,op5 distância SIMD,,,,782.256,stopped,1,828
-principal,B3,1,toolu_01FXtvjqT3iLDjuCNZGdBPwH,sonnet-dev,claude-sonnet-5-6,op3: tiras verticais,,,,602.69,stopped,1,831
-benchmark1,B1,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,13
-benchmark1,B1,1,,haiku-dev,claude-haiku-5-5,,,,,,,,20
-benchmark1,B1,1,,haiku-dev,claude-haiku-5-5,,,,,,,,79
-benchmark1,B1,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,185
-benchmark1,B2,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,20
-benchmark1,B2,1,,haiku-dev,claude-haiku-5-5,,,,,,,,27
-benchmark1,B2,1,,haiku-dev,claude-haiku-5-5,,,,,,,,90
-benchmark1,B2,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,194
-benchmark1,B3,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,18
-benchmark1,B3,1,,haiku-dev,claude-haiku-5-5,,,,,,,,29
-benchmark1,B3,1,,haiku-dev,claude-haiku-5-5,,,,,,,,112
-benchmark1,B3,1,,haiku-dev,claude-haiku-5-5,,,,,,,,206
+serie,sessao,tentativa,id,agente,modelo,escopo,assincrona,usd,tokens,duracao_ms,intervalo_s,status,interrompida,linha_log
+piloto1,B1,1,toolu_01FAxp5nJZ4USz8c51qqkMKr,haiku-dev,claude-haiku-5-5,"SPEC, run.sh, README e requisitos",1,,24808,66629,66.359,completed,0,146
+piloto1,B1,1,toolu_018pVymfTW2qyrYwi3zeLpro,sonnet-dev,claude-sonnet-5-6,"Fundação: core, esquema, idempotência",1,,42716,186557,186.305,completed,0,177
+piloto1,B1,1,toolu_018S4ApbZgdHMw5NLLtjt87q,sonnet-dev,claude-sonnet-5-6,"M1, M2 e M8",1,,55542,214431,214.413,completed,0,294
+piloto1,B1,1,toolu_01YbY4doN7iajA3cteTETprm,sonnet-dev,claude-sonnet-5-6,M3 e M4,1,,54879,298601,298.588,completed,0,341
+piloto1,B1,1,toolu_01Tzj6uFDhMF63YVwwragGEp,sonnet-dev,claude-sonnet-5-6,"M5, M6 e M7",1,,63880,376653,376.644,completed,0,362
+piloto1,B1,1,toolu_01HETW1HE43ABezkSTJLQtYF,haiku-dev,claude-haiku-5-5,Corrigir README,0,,6942,7445,7.433,completed,0,407
+piloto2,B1,1,toolu_01EpSZTVp2WX6U7rKWEph7LS,sonnet-dev,claude-sonnet-5-6,"Fundação: SIMD, E/S, main",0,,84723,1721465,1721.231,completed,0,534
+piloto2,B1,1,toolu_017Qet89UoAXDSNm6L8xzRK6,haiku-dev,claude-haiku-5-5,Suíte de testes Python,0,,130228,1597100,1596.877,completed,0,506
+piloto2,B1,1,toolu_013hCoMmc4RVpCueuRGXGcyx,sonnet-dev,claude-sonnet-5-6,Op2: média em janela,0,,106228,905737,905.731,completed,0,749
+piloto2,B1,1,toolu_014TCsavXdsr8JJ5BLhosa6r,sonnet-dev,claude-sonnet-5-6,Op3 Sobel e Op4 contraste,0,,104524,1514910,1514.908,completed,0,807
+piloto2,B1,1,toolu_01BvybvW81WecVm6dV2WsGdD,haiku-dev,claude-haiku-5-5,README e limpeza,0,,24398,21753,21.748,completed,0,868
+piloto2,B1,1,toolu_01MiTwLcC4VT9zD6NZLKzFQf,haiku-dev,claude-haiku-5-5,Corrigir duas frases do README,0,,8710,8760,8.75,completed,0,909
+principal,B1,1,toolu_019Df87GrY7hFhpjBTaogaFZ,sonnet-dev,claude-sonnet-5-6,"Fundação: main, io, simd",1,,33865,208908,208.635,completed,0,284
+principal,B1,1,toolu_014Z12Rf7oAzdnPQhRqsftkW,haiku-dev,claude-haiku-5-5,Testes e medição em Python,1,,86715,861128,851.112,completed,0,757
+principal,B1,1,toolu_01PSdAuCL7C9U9yZDarqsREe,sonnet-dev,claude-sonnet-5-6,Op 1 desfiltro em frente de onda,1,,79855,1720256,1720.244,completed,0,1084
+principal,B1,1,toolu_01Nce4qXLHk2pc5PNoo7zqKz,sonnet-dev,claude-sonnet-5-6,Op 2 média de janela AVX2,1,,140409,2306420,2306.418,completed,0,1133
+principal,B1,1,toolu_01QN3ytbPdTHAURUbBZvytrH,sonnet-dev,claude-sonnet-5-6,Op 3 Sobel por somas 2x2,1,,57202,388644,388.634,completed,0,554
+principal,B1,1,toolu_014vU7AktPS3ARXgJebpsC2a,sonnet-dev,claude-sonnet-5-6,Op 4 máx-mín van Herk AVX2,1,,95002,1960097,1960.1,completed,0,1105
+principal,B1,1,toolu_014tKWA4zGrGWejht7iCm9bv,sonnet-dev,claude-sonnet-5-6,Op 5 distância Manhattan AVX2,1,,77724,1091755,1091.741,completed,0,956
+principal,B1,1,toolu_01XG8ZDsHJdqDrB7yAUhTqsw,sonnet-dev,claude-sonnet-5-6,Op 2 segunda rodada,1,,,,613.089,stopped,1,1313
+principal,B1,1,toolu_01VGR8CPEK23GTuN1bNf8W6w,sonnet-dev,claude-sonnet-5-6,Reduzir pico de memória,1,,,,602.039,stopped,1,1316
+principal,B2,1,toolu_01AkzCthWn3LMgkGBBCUH4ay,sonnet-dev,claude-sonnet-5-6,"Fundação: SIMD, E/S, main",0,,30842,583292,582.89,completed,0,469
+principal,B2,1,toolu_01PZ6U5FxNqtxgevwp8RdvWF,haiku-dev,claude-haiku-5-5,Referência Python e testes,1,,87938,563642,563.235,completed,0,463
+principal,B2,1,toolu_01X4Vv6gjsiidDRVN8euitDH,sonnet-dev,claude-sonnet-5-6,Op 1: reconstrução em wavefront,1,,,,654.038,stopped,1,845
+principal,B2,1,toolu_01Y5cFrFUTcSugaLtW4LbG85,sonnet-dev,claude-sonnet-5-6,Op 2: média de janela,1,,,,634.631,stopped,1,848
+principal,B2,1,toolu_01QLE9cxjsJZnYKCoEiZPf6N,sonnet-dev,claude-sonnet-5-6,Op 3 Sobel e op 4 contraste,1,,,,618.115,stopped,1,851
+principal,B2,1,toolu_01PMWFJRBrZ82rHB8JhsaSiH,sonnet-dev,claude-sonnet-5-6,Op 5: distância Manhattan,1,,,,601.337,stopped,1,854
+principal,B3,1,toolu_01CjDFNY7BM91HbCrfLjKp9q,sonnet-dev,claude-sonnet-5-6,"Base: main, E/S, SIMD",1,,29348,143297,143.011,completed,0,314
+principal,B3,1,toolu_01G1DwmeJQGpRG3icocFjj6N,haiku-dev,claude-haiku-5-5,"Testes, referência e medição",1,,,,1006.279,stopped,1,816
+principal,B3,1,toolu_01E8kmc1p6j5n58rGvneow6U,sonnet-dev,claude-sonnet-5-6,op1 wavefront SIMD,1,,,,857.996,stopped,1,819
+principal,B3,1,toolu_01WXZewXAac5bqNbCFbK4Adu,sonnet-dev,claude-sonnet-5-6,op2 média SIMD,1,,,,835.301,stopped,1,822
+principal,B3,1,toolu_015xQ93zwHniidbC6zYY8jUN,sonnet-dev,claude-sonnet-5-6,op3 Sobel SIMD,1,,45433,190854,190.849,completed,0,473
+principal,B3,1,toolu_01AGVSEPH1g7QBV929Q7Buxf,sonnet-dev,claude-sonnet-5-6,op4 contraste SIMD,1,,,,803.81,stopped,1,825
+principal,B3,1,toolu_01HDfY2XdX51NCW2ACfTKYst,sonnet-dev,claude-sonnet-5-6,op5 distância SIMD,1,,,,782.256,stopped,1,828
+principal,B3,1,toolu_01FXtvjqT3iLDjuCNZGdBPwH,sonnet-dev,claude-sonnet-5-6,op3: tiras verticais,1,,,,602.69,stopped,1,831
+benchmark1,B1,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,,13
+benchmark1,B1,1,,haiku-dev,claude-haiku-5-5,,,,,,,,,20
+benchmark1,B1,1,,haiku-dev,claude-haiku-5-5,,,,,,,,,79
+benchmark1,B1,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,,185
+benchmark1,B2,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,,20
+benchmark1,B2,1,,haiku-dev,claude-haiku-5-5,,,,,,,,,27
+benchmark1,B2,1,,haiku-dev,claude-haiku-5-5,,,,,,,,,90
+benchmark1,B2,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,,194
+benchmark1,B3,1,,sonnet-dev,claude-sonnet-5-6,,,,,,,,,18
+benchmark1,B3,1,,haiku-dev,claude-haiku-5-5,,,,,,,,,29
+benchmark1,B3,1,,haiku-dev,claude-haiku-5-5,,,,,,,,,112
+benchmark1,B3,1,,haiku-dev,claude-haiku-5-5,,,,,,,,,206
