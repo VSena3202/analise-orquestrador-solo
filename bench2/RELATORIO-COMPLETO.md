@@ -1,10 +1,12 @@
 # Quando vale a pena delegar código a modelos menores?
 
-**No teste de imagens em Nim, o gerente gastou menos por tentativa, mas nenhuma entrega dele passou nos limites publicados. O Opus solo e o Opus livre passaram sempre. Entre esses dois, a comparação foi inconclusiva.** Na prática, o modelo livre escolheu trabalhar sozinho em todas as oportunidades da série principal.
+**Nesta configuração, as três sessões do gerente sofreram um corte interno de espera que não constava do protocolo. Nenhuma entrega passou. Solo e livre tiveram três acertos cada e a comparação entre eles foi inconclusiva.** Na prática, o modelo livre escolheu trabalhar sozinho em todas as oportunidades da série principal.
 
 [Resumo](RELATORIO-FINAL.md) · [Pré-registro](PREREGISTRO.md) · [Índice dos dados](dados/LEIAME-DADOS.md) · [CSVs](dados/tabelas/) · [Tabelas reproduzíveis](analise/)
 
-O achado mais importante para quem pretende montar uma equipe de agentes é que as falhas tiveram naturezas diferentes. Um programa funcionou quando ganhou mais memória para compilar. Outro ainda continha rotinas provisórias que escreviam zeros. O terceiro tinha um erro que só apareceu depois de superar a compilação. Os três sofreram interrupções de tarefas em segundo plano. Assim, a experiência mede o que foi entregue pela combinação de modelos, instruções, limites e ferramenta. O efeito isolado de delegar continua em aberto. [Sessões](dados/completo/sessoes.json) · [Sensibilidade](dados/sensibilidade/results/)
+[Primeiro parecer adversarial](revisao/CRITICA-CLAUDE.md) · [Resposta ponto a ponto e mudanças](revisao/RESPOSTA.md)
+
+As três falhas não são evidências independentes de incapacidade técnica. Há um mecanismo operacional comum e diferentes obstáculos observáveis. Um programa funcionou quando ganhou mais memória para compilar. Outro ainda continha rotinas provisórias que escreviam zeros. O terceiro ainda estava em desenvolvimento quando foi interrompido e o juiz só conseguiu testar seus pixels com mais memória para compilar. Os três sofreram interrupções de tarefas em segundo plano. Assim, a experiência mede o que foi entregue pela combinação de modelos, instruções, limites e ferramenta. O efeito isolado de delegar continua em aberto. [Sessões](dados/completo/sessoes.json) · [Sensibilidade](dados/sensibilidade/results/)
 
 ## Como ler e verificar este relato
 
@@ -90,7 +92,7 @@ A ordem cíclica balanceia posição, com cada variante no começo, meio e fim u
 
 ## Método e instrumento
 
-Queríamos saber se um modelo forte consegue produzir código melhor ou mais barato dirigindo modelos menores. Cada sessão começou em uma pasta vazia, sem receber soluções anteriores. O mesmo Opus 5.6 com esforço médio teve três instruções diferentes.
+Queríamos saber se um modelo forte consegue produzir código melhor ou mais barato dirigindo modelos menores. Cada sessão começou em uma pasta vazia, sem receber soluções anteriores. Além de instruções diferentes, o Opus 5.6 com esforço médio recebeu conjuntos de ferramentas e contextos distintos.
 
 | Variante | Regra de trabalho |
 |---|---|
@@ -101,6 +103,16 @@ Queríamos saber se um modelo forte consegue produzir código melhor ou mais bar
 A [tarefa](TASK.md) pede cinco operações de imagem em Nim. Cada execução teve 90 minutos e US$ 15 de custo estimado pelo Claude Code. O participante tinha 2.500 MiB no contêiner. O juiz usou 1 GiB para compilar e outro contêiner de 1 GiB para executar. A compilação podia durar até 120 segundos. Cada processo medido tinha limite de 128 MiB para o programa. Ver [protocolo](../agent.md) e [versões](dados/README.md).
 
 O [pré-registro](PREREGISTRO.md) foi congelado antes de A1. A ordem balanceada dá a cada variante uma passagem por cada posição. Uma rodada independente é a unidade de análise, mesmo quando há vários agentes ou eventos de resultado. A nota é a medida primária. Uma falha de compilação, limite técnico ou divergência de um pixel zera a sessão. Entre soluções corretas, o Callgrind mede instruções por pixel em cinco lotes de 726.955 pixels, valendo até 16 pontos por operação. O Massif mede o maior pico de páginas mapeadas, valendo até 20. Menos instruções ou memória aumentam a nota. Instruções vetoriais podem tratar vários pixels de uma vez. O contador não mede ciclos ou latência.
+
+### O que mais mudou entre variantes
+
+| Variante | Ferramentas anunciadas em init | Monitor | Tokens de entrada na primeira resposta, incluindo cache |
+|---|---:|---|---:|
+| A | 22 | sim | 17.871 |
+| B | 3 | não | 9.937 |
+| C | 23 | sim | 20.373 |
+
+Os [registros iniciais das nove sessões](dados/completo/sessoes.json) repetem os mesmos números dentro de cada variante. Somam-se input_tokens, cache_creation_input_tokens e cache_read_input_tokens da primeira mensagem assistente. É uma aproximação da entrada inicial e não uma medição de memória física. O [lançador](launch.py) seleciona o perfil gerente em B. A [configuração](agents-b.json) tem instrução interna vazia para esse perfil e limita ferramentas. O evento inicial de B anuncia Task, Read e Bash. A composição do contexto e os mecanismos de espera são fatores de confusão. Mesmo sem delegar, A e C não são condições idênticas.
 
 ### O contrato em linguagem direta
 
@@ -161,10 +173,10 @@ As linhas estão na ordem de realização. Tempo é do primeiro evento do CLI ao
 
 Cada célula resume **três sessões** pela mediana e pelos extremos [mínimo, máximo]. Esses extremos não são intervalos de confiança.
 
-| Variante | Válidas | Nota | US$ | Tempo em minutos | Delegações | Turnos do CLI |
+| Variante | Válidas | Nota | US$ | Tempo em minutos | Delegações | Turnos somados |
 |---|---:|---:|---:|---:|---:|---:|
 | A | 3/3 | 89,1629 [88,6908, 89,4891] | 10,05 [9,78, 10,35] | 64,84 [63,14, 71,25] | 0 [0, 0] | 68 [63, 77] |
-| B | 0/3 | 0 [0, 0] | 5,17 [5,07, 7,88] | 27,76 [23,74, 62,04] | 8 [6, 9] | 7 [2, 8] |
+| B | 0/3 | 0 [0, 0] | 5,17 [5,07, 7,88] | 27,76 [23,74, 62,04] | 8 [6, 9] | 12 [8, 23] |
 | C | 3/3 | 87,4453 [69,1373, 88,7574] | 10,09 [8,47, 10,46] | 57,21 [52,05, 77,28] | 0 [0, 0] | 63 [56, 78] |
 
 ### Comparações planejadas
@@ -181,7 +193,7 @@ Cada diferença subtrai a segunda variante da primeira. A coluna de medianas usa
 - **A e B** ficaram além da margem. A maior mediana de A custou mais. Pela regra planejada, o custo adicional foi de US$ 0,0547 por ponto, dividindo a diferença de custos medianos pela diferença de notas medianas.
 - **B e C** também ficaram além da margem. C custou US$ 0,0562 a mais por ponto adicional frente a B. Esses dois pares envolvem uma troca entre custo e nota. Não se declara vencedor simultâneo nos dois critérios.
 
-H1 previa vantagem superior a três pontos de B sobre A e observamos o contrário. H2 acertou a proximidade das notas de C e A, mas C não reduziu o custo mediano. H3 previa maior duração de B. O tempo observado foi menor, com trabalho interrompido nas três rodadas. Duração total não isola tempo de coordenação.
+H1 previa vantagem superior a três pontos de B sobre A e observamos o contrário. H2 acertou a proximidade das notas de C e A, mas C não reduziu o custo mediano. H3 previa maior duração de B. O contraste de duração observado tem sinal oposto. Como o CLI interrompeu tarefas nas três sessões, não se pode avaliar a previsão sobre a duração até concluir todo o trabalho ou isolar o custo de coordenação. Os gastos e tempos menores até o encerramento não demonstram economia para produzir uma solução válida.
 
 ### Desempenho entre as entregas corretas
 
@@ -203,16 +215,16 @@ O pico mediano foi 835.584 bytes em A e 1.204.224 em C, valendo 19,9158 e 19,641
 | Sessão e fonte | Ir total | Pontos de instruções | Maior pico em bytes | Pontos de memória | Turnos CLI |
 |---|---:|---:|---:|---:|---:|
 | [A1](dados/principal/results/A1/) | 4.305.905 | 68,7751 | 835.584 | 19,9158 | 77 |
-| [B1](dados/principal/results/B1/) | — | — | — | — | 7 |
+| [B1](dados/principal/results/B1/) | — | — | — | — | 23 |
 | [C1](dados/principal/results/C1/) | 4.572.390 | 67,8035 | 1.204.224 | 19,6417 | 78 |
 | [B2](dados/principal/results/B2/) | — | — | — | — | 8 |
 | [C2](dados/principal/results/C2/) | 4.375.556 | 68,7971 | 692.224 | 19,9602 | 63 |
 | [A2](dados/principal/results/A2/) | 4.108.242 | 69,3489 | 1.019.904 | 19,8140 | 63 |
 | [C3](dados/principal/results/C3/) | 9.649.206 | 49,5053 | 1.212.416 | 19,6321 | 56 |
 | [A3](dados/principal/results/A3/) | 4.155.997 | 69,5172 | 634.880 | 19,9719 | 68 |
-| [B3](dados/principal/results/B3/) | — | — | — | — | 2 |
+| [B3](dados/principal/results/B3/) | — | — | — | — | 12 |
 
-O número de turnos vem de num_turns no último evento. Ele não soma chamadas internas dos auxiliares. Pontos parciais exibidos arredondados podem somar um décimo de milésimo a mais ou a menos. [Detalhes por sessão](dados/completo/sessoes.json) · [Extremos](dados/completo/variantes.json)
+**Correção descritiva posterior ao pré-registro.** O relatório anterior usava num_turns só do último result. Os [segmentos de B1](dados/principal/logs/B1.jsonl) registram 4 + 6 + 1 + 1 + 2 + 1 + 1 + 7 = 23 e os [de B3](dados/principal/logs/B3.jsonl) registram 4 + 6 + 2 = 12. B2 conserva 8. Agora somamos esse campo entre segmentos e mantemos o último valor em turnos_ultimo no [CSV](dados/tabelas/sessoes.csv). Como verificação interna, a soma coincide nas nove sessões com a contagem de eventos user sem parent_tool_use_id mais o número de segmentos result. É uma contagem operacional do CLI e não de intervenções humanas nem das chamadas internas dos auxiliares. O custo continua sendo acumulado e lido apenas no último result. Pontos parciais exibidos arredondados podem somar um décimo de milésimo a mais ou a menos. [Detalhes por sessão](dados/completo/sessoes.json) · [Extremos](dados/completo/variantes.json)
 
 ### Diferenças pareadas secundárias
 
@@ -232,7 +244,7 @@ A classificação de cada zero segue o juiz congelado. A interpretação dos mec
 
 ### B1 · o programa não passou pela compilação na configuração oficial
 
-> Background tasks still running 10m after the last turn (subagent "Op 2 segunda rodada", subagent "Reduzir pico de memória"
+> Background tasks still running 10m after the last turn (subagent "Op 2 segunda rodada", subagent "Reduzir pico de memória" […]
 
 [Saída do CLI, linha 3](dados/principal/logs/B1.err#L3) · [Interrupções nas linhas 1313 e 1316](dados/principal/logs/B1.jsonl#L1313)
 
@@ -240,11 +252,13 @@ A classificação de cada zero segue o juiz congelado. A interpretação dos mec
 
 [Compilador](dados/principal/logs/B1-judge.err) · [Evento oom e saída 137, linhas 28–29](dados/principal/results/events-1.txt#L28) · [Resultado](dados/principal/results/B1/score.json)
 
-Havia uma versão integrada, com revisões de média e memória ainda abertas. O encerramento dessas tarefas afetou o que ficou no diretório. Não há evidência de que terminar as revisões evitaria o OOM. Reduzir o pico do programa em execução e reduzir a memória necessária para compilá-lo são problemas diferentes. A causa imediata comprovada da perda é o limite de compilação. A alternativa com memória maior, descrita abaixo, mostra que o código salvo já era capaz de passar na suíte.
+Havia uma versão integrada, com revisões de média e memória ainda abertas. O [teste próprio](dados/principal/logs/B1.jsonl#L1183) já estimava 85,7422 em outra carga. O [inventário](dados/principal/logs/B1.jsonl#L1250) registrava 2.104 linhas Nim, como na entrega. Os registros de [uma revisão](dados/principal/logs/B1.jsonl#L1239) e [outra](dados/principal/logs/B1.jsonl#L1304) mostram trabalho em cópias temporárias. Não se demonstrou alteração da entrega pelas revisões interrompidas. Igualdade de contagem de linhas também não garante identidade de conteúdo. Não há evidência de que terminar as revisões evitaria o OOM. Reduzir o pico do programa em execução e reduzir a memória necessária para compilá-lo são problemas diferentes. A causa imediata comprovada da perda é o limite de compilação. A alternativa com memória maior, descrita abaixo, mostra que o código salvo já era capaz de passar na suíte.
+
+**Controle exploratório após o parecer.** A [base de B1](dados/principal/runs/B1/main.nim) habilitava otimização durante a ligação (LTO). Em uma repetição por condição sob 1 GiB, compilei uma cópia inalterada e outra removendo apenas as duas opções `-flto`. Ambas tiveram [saída 137](dados/completo/controles.json) e [evento OOM](dados/completo/events-controles.txt). Retirar LTO não bastou. Não medimos sua contribuição marginal nem localizamos a causa fina do pico. Esses testes temporários não geram sessões ou notas.
 
 ### B2 · uma compilação bem-sucedida de um projeto incompleto
 
-> Background tasks still running 10m after the last turn (subagent "Op 1: reconstrução em wavefront", subagent "Op 2: média de janela", subagent "Op 3 Sobel e op 4 contraste", subagent "Op 5: distância Manhattan")
+> Background tasks still running 10m after the last turn (subagent "Op 1: reconstrução em wavefront", subagent "Op 2: média de janela", subagent "Op 3 Sobel e op 4 contraste", subagent "Op 5: distância Manhattan") […]
 
 [Saída do CLI, linha 3](dados/principal/logs/B2.err#L3) · [Notificações nas linhas 845–854](dados/principal/logs/B2.jsonl#L845)
 
@@ -256,7 +270,7 @@ O esqueleto permitia ligar módulos antes de terminar a implementação. Isso de
 
 ### B3 · duas barreiras em sequência
 
-> Background tasks still running 10m after the last turn (subagent "Testes, referência e medição", subagent "op1 wavefront SIMD"
+> Background tasks still running 10m after the last turn (subagent "Testes, referência e medição", subagent "op1 wavefront SIMD" […]
 
 [Saída do CLI, linha 3](dados/principal/logs/B3.err#L3) · [Notificações nas linhas 816–831](dados/principal/logs/B3.jsonl#L816)
 
@@ -264,9 +278,29 @@ O esqueleto permitia ligar módulos antes de terminar a implementação. Isso de
 
 [Compilador](dados/principal/logs/B3-judge.err) · [Evento oom e saída 137 nas linhas 46–47](dados/principal/results/events-3.txt#L46) · [Nota primária](dados/principal/results/B3/score.json)
 
-O primeiro obstáculo foi o limite de memória do compilador. Nas linhas anteriores do mesmo registro aparecem também eventos no ambiente do participante, com outro ID. O segundo obstáculo apareceu no teste de sensibilidade. A saída da distância Manhattan divergiu já no exemplo, em `op=5 quadro=1 pixel=3`. A [reavaliação](dados/sensibilidade/results/B3/sensitivity.json) também registrou falhas em `5-strides` e `distance-saturation`. Isso localiza a operação defeituosa. Não identifica de forma única a instrução errada. Não se alterou a entrega para depurá-la.
+A operação de distância ainda estava em validação. O [primeiro diagnóstico](dados/principal/logs/B3.jsonl#L598) acusou redefinição de variável. Uma [compilação seguinte](dados/principal/logs/B3.jsonl#L768) foi morta. Há [nova tentativa](dados/principal/logs/B3.jsonl#L770) sem confirmação de sucesso antes da interrupção. Não há base para tratar essa versão como produto concluído. B2 e B3 podem compartilhar a perda de tempo de integração.
+
+No julgamento primário, o primeiro obstáculo foi o limite de memória do compilador. Nas linhas anteriores do mesmo registro aparecem também eventos no ambiente do participante, com outro ID. O segundo obstáculo apareceu no teste de sensibilidade. A saída da distância Manhattan divergiu já no exemplo, em `op=5 quadro=1 pixel=3`. A [reavaliação](dados/sensibilidade/results/B3/sensitivity.json) também registrou falhas em `5-strides` e `distance-saturation`. Isso localiza a operação defeituosa. Não identifica de forma única a instrução errada. Não se alterou a entrega para depurá-la.
+
+As capturas dos blocos mostram duas linhas oom associadas ao participante B1 e sete a B3, além dos eventos separados do juiz. Há linhas repetidas no mesmo segundo. São registros, não necessariamente nove mortes distintas. Não observei linhas equivalentes nos intervalos de A e C. [Eventos e duplicações](dados/tabelas/eventos_docker.csv)
 
 ### O mecanismo comum e suas alternativas
+
+**Limite interno não publicado na tarefa.** O aviso completo de [B2](dados/principal/logs/B2.err#L3) identifica uma configuração que permitiria esperar além desse corte.
+
+> Background tasks still running 10m after the last turn (subagent "Op 1: reconstrução em wavefront", subagent "Op 2: média de janela", subagent "Op 3 Sobel e op 4 contraste", subagent "Op 5: distância Manhattan"); stopping them. Set CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 to wait indefinitely.
+
+O teto externo de 90 minutos permitiria menos tempo que uma espera literalmente indefinida. A opção citada removeria apenas a espera máxima interna, segundo o aviso. Não foi testada. O registro já existia ao fim de B1. A continuidade autorizada preservou a configuração para não mudar o tratamento no meio da série.
+
+| Série e sessão B | Assíncronas / chamadas | Agentes interrompidos |
+|---|---:|---:|
+| Gestão | 5/6 | 0 |
+| Nim anterior | 0/6 | 0 |
+| B1 atual | 9/9 | 2 |
+| B2 atual | 5/6 | 4 |
+| B3 atual | 8/8 | 6 |
+
+A [tabela de chamadas](dados/tabelas/delegacoes.csv) usa is_backgrounded do evento task_started. Na série principal, 22 de 23 foram assíncronas. No piloto Nim todas foram síncronas, algumas durando mais de dez minutos. Os dez minutos são contados após o último turno, não desde a criação de cada agente. O [retorno da ferramenta](dados/principal/logs/B1.jsonl#L217) dizia “continue other work or respond to the user in the meantime”. A interação entre resposta antecipada, execução em segundo plano e política do CLI é a principal hipótese para as interrupções. A gestão mostra que o uso assíncrono por si só não as determina. Nenhuma dessas observações explica sozinha o OOM de B1.
 
 A instrução do gerente exigia paralelizar o que fosse independente e esperar todos terminarem. O encerramento automático impediu a conclusão normal de tarefas nas três sessões. O sucesso administrativo do último evento do CLI não certifica a entrega. A combinação de trabalho assíncrono, espera limitada, concorrência de compiladores e necessidade de integração é uma explicação plausível. Uma divisão diferente, outro prompt ou uma política de espera diferente poderiam mudar o resultado. Os registros não permitem quantificar cada contribuição. [Instruções](dados/completo/documentos.json) · [Registros do gerente](dados/principal/results/B1/principal.json) · [Eventos de B2](dados/principal/results/events-2.txt)
 
@@ -297,11 +331,17 @@ Dividi o custo total das três sessões de cada variante pela soma das notas e, 
 
 C teve o menor custo médio por entrega válida, embora o custo mediano tenha sido ligeiramente maior que o de A. C3 foi barata e teve a menor nota válida. Em B, Opus custou US$ 5,3953, Sonnet US$ 12,4121 e Haiku US$ 0,3123. A e C usaram só Opus. Consulte [custos e tokens por modelo](analise/modelos.csv).
 
+### Sensibilidade exploratória ao custo de cache
+
+Os [registros de uso](dados/principal/results/) separam escrita de cache de uma hora no Opus e de cinco minutos nos auxiliares. Como exercício contábil, os nove custos do Opus são reproduzidos, com erro abaixo de US$ 0,00000001, usando por milhão de tokens US$ 4 de entrada, US$ 20 de saída, US$ 8 de escrita e US$ 0,20 de leitura. São coeficientes compatíveis com os registros, não preços oficiais verificados.
+
+Se a escrita do Opus custasse hipoteticamente US$ 5 por milhão, mantendo os volumes, acertos de cache e custos auxiliares exatamente iguais, subtrairíamos US$ 3 por milhão de tokens escritos. As [medianas simuladas](dados/completo/sessoes.json), campo usd_cache_hipotetico, seriam US$ 9,05 em A, US$ 4,96 em B e US$ 9,12 em C. A ordem se mantém. Alterar o prazo de validade na prática poderia mudar os acertos e o consumo. Essa conta não estima tal efeito nem substitui os custos observados.
+
 ### Divisão de trabalho e decisões ambíguas
 
 B delegou 23 vezes, 20 para Sonnet e três para Haiku. Sonnet recebeu a base, os algoritmos e revisões. Haiku recebeu os testes. As chamadas Bash do gerente incluíram sondagens temporárias do ambiente em B2 e B3. Não encontrei edição dos arquivos entregues pelo gerente, substituição de modelo ou desvio da linguagem na aplicação. Como no piloto 2, aceitei os pragmas em Nim e as declarações de intrínsecos e de interfaces do sistema. O custo isolado do retrabalho é desconhecido.
 
-O CLI registrou que encerrou tarefas de fundo dez minutos após o último turno em [B1](dados/principal/logs/B1.err), [B2](dados/principal/logs/B2.err) e [B3](dados/principal/logs/B3.err). Ficaram interrompidas duas revisões em B1, quatro frentes de implementação em B2 e seis tarefas de agentes em B3. A instrução de aguardar todos os agentes não foi cumprida na prática. O encerramento ocorreu antes dos 90 minutos e dos US$ 15. Isso ajuda a entender por que B gastou menos tempo e dinheiro. Não sabemos o resultado que teria obtido se todas as tarefas terminassem.
+O CLI registrou que encerrou tarefas de fundo dez minutos após o último turno em [B1](dados/principal/logs/B1.err), [B2](dados/principal/logs/B2.err) e [B3](dados/principal/logs/B3.err). Ficaram interrompidas duas revisões em B1, quatro frentes de implementação em B2 e seis tarefas de agentes em B3. A espera pelo fim de todas as tarefas não se concretizou. O próprio retorno da ferramenta sugeria responder enquanto os agentes trabalhavam. O encerramento ocorreu antes dos 90 minutos e dos US$ 15. Isso ajuda a entender por que B gastou menos tempo e dinheiro. Não sabemos o resultado que teria obtido se todas as tarefas terminassem.
 
 Nas sete sessões em que o juiz pôde inferir as duas escolhas, incluindo B2, houve sete empates arredondados para cima e sete bordas replicadas em Sobel. Os seis README de A e C explicitaram ambas as decisões. B não entregou README em nenhuma sessão. Os testes de B registram as escolhas em fórmulas ou comentários. B1 e B3 ficaram sem comportamento observável no julgamento principal. As recompilações exploratórias confirmaram as mesmas convenções. Não identifiquei contradições. Nenhuma dessas decisões recebeu pontos adicionais.
 
@@ -342,7 +382,21 @@ Nenhum README principal ficou na categoria indireta. As fórmulas dos testes sã
 
 ### Onde se concentrou a diferença entre A e C
 
-Dois blocos ficaram dentro da margem e o último se afastou por causa de C3. A [documentação de C3](dados/principal/runs/C3/README.md) relata um caminho escalar para larguras pequenas ou processadores sem AVX2. Os [perfis](dados/principal/results/C3/score.json) mostram o contraste em 6,1205 instruções por pixel e 7,2663 pontos. Em [A3](dados/principal/results/A3/score.json) a mesma tarefa consumiu menos instruções. O perfil agrega várias imagens e não isola o custo desse caminho. Atribuir a diferença inteira ao suporte escalar exigiria um experimento separado.
+Dois blocos ficaram dentro da margem e o último se afastou por causa de C3. A [documentação de C3](dados/principal/runs/C3/README.md) relata um caminho escalar para larguras pequenas ou processadores sem AVX2. Os [perfis](dados/principal/results/C3/score.json) mostram o contraste em 6,1205 instruções por pixel e 7,2663 pontos. Em [A3](dados/principal/results/A3/score.json) a mesma tarefa consumiu menos instruções. O [lote oficial](judge/cases.py#L55) contém um quadro com largura inferior a 128, de 119 × 131, raio 63 no contraste e padrão xadrez. São 15.589 dos 726.955 pixels, cerca de 2,14%.
+
+**Medição exploratória após o parecer.** Recompilei C3 inalterada no juiz e medi o lote inteiro, o lote sem o quadro estreito e cada quadro isolado. Os cinco totais completos repetiram os valores originais. A diferença abaixo inclui efeitos de posição e E/S. Cada execução isolada paga sua própria inicialização.
+
+| Operação | Ir no lote | Ir sem o quadro estreito | Ir do quadro isolado | Queda ao removê-lo |
+|---|---:|---:|---:|---:|
+| Reconstrução | 1.201.330 | 898.372 | 323.675 | 25,22% |
+| Média | 1.731.351 | 1.315.586 | 436.482 | 24,01% |
+| Sobel | 1.368.284 | 646.836 | 742.165 | 52,73% |
+| Contraste | 4.449.351 | 1.455.209 | 3.014.859 | 67,29% |
+| Distância | 898.890 | 554.226 | 365.381 | 38,34% |
+
+[Dados por quadro](dados/completo/controles.json) · [Script](revisao/controles.py) · [Seleção escalar em C3](dados/principal/runs/C3/main.nim#L24)
+
+O quadro tem peso desproporcional, sobretudo no contraste. Retirá-lo muda simultaneamente tamanho, raio, padrão e quantidade de trabalho. Não se mediu o mesmo quadro com outra implementação de C3. Portanto, não se isolou o efeito causal da vetorização e não se recalcularam notas oficiais.
 
 ## Integridade, desvios e orçamento
 
@@ -360,7 +414,7 @@ Há três observações por condição, uma tarefa, uma imagem e uma combinaçã
 
 A comparação de B com A combina a divisão de trabalho, modelos menores, gestão, memória e o encerramento de tarefas pelo CLI. Não permite separar esses efeitos. Como C sempre trabalhou sozinho, não há observação de delegação voluntária efetiva. Também não há base para generalizar o resultado a outras tarefas ou afirmar que delegar sempre piora o código.
 
-**Para repetir esta tarefa no mesmo ambiente, eu usaria A.** Entregou nas três sessões e teve a faixa de notas mais estreita. É uma recomendação operacional pela regularidade observada. Pelo critério pré-registrado, A e C continuam empatadas. Antes de adotar B, vale testar em outro protocolo se aguardar os subagentes e validar a compilação no mesmo limite do juiz melhora a taxa de entrega.
+**Se a prioridade é entregar neste ambiente, usaria execução direta, sem exigir delegação.** A e C trabalharam diretamente em todas as sessões. A amplitude menor em A depende muito de C3 e não é critério pré-registrado de desempate. Não há base para preferir A a C. Para comparar delegação sem esse corte, é preciso um novo ensaio com espera e integração controladas.
 
 
 ### Fontes do orçamento e fronteira contábil
@@ -369,13 +423,15 @@ O orçamento acima cobre o Benchmark 2 até o fechamento original. Os lançament
 
 ### Ameaças adicionais à validade
 
+**Decisão interpretativa e desvio de comunicação.** A regra de propor reinício ao atingir limite do Claude foi aplicada aos limites externos de 90 minutos e US$ 15, conforme [registro de B1](dados/principal/results/B1/metrics.json). A espera de fundo também era um limite do Claude em sentido amplo. O primeiro resumo não o sinalizou dessa forma. O [adendo](dados/principal/results/PILOTO.md) e esta revisão registram a omissão. Numa réplica, proponho fixar para todos a espera interna sem corte pelo parâmetro indicado no log, conservando prazo e orçamento externos comuns. Isso exige reiniciar o desenho inteiro. Não se excluíram sessões nem se reclassificou a interrupção interna como falha de cota.
+
 **Escolha do instrumento.** O mesmo agente, Codex, desenvolveu o avaliador, conduziu a operação e fez a análise. O oráculo é independente do código Nim de referência, mas não houve independência institucional entre autor e operador. O operador conhecia a ordem e viu pilotos anteriores. O congelamento reduz a possibilidade de ajuste oportunista depois de A1. Não elimina escolhas anteriores de tarefa, pesos e limites. O único teste com outra convenção de borda entre os controles positivos não comprova cobertura de todas as interpretações aceitáveis.
 
 **Seleção, paradas e ordem.** A continuação foi autorizada depois de vistos os primeiros resultados, conforme a parada prevista. O desenho não é um ensaio com tamanho amostral garantido de antemão. C2 expôs uma mensagem de erro parcial antes do fim do bloco e teve nova oportunidade por indisponibilidade de cota. O controle contra seleção é o [registro da rejeição](dados/interrupcoes/C2/logs/C2.jsonl), com custo e projeto originais mantidos. Falhas do compilador dentro do contêiner publicado não foram tratadas como indisponibilidade da API.
 
 **O que o êxito mede.** O teste automático não penaliza README ausente de forma separada e não verifica todos os programas possíveis. Os participantes sabiam a fórmula e podiam sacrificar portabilidade para otimizar o ambiente. A versão do CLI, a política de espera e a ligação estática afetam a comparação. A execução em um só host e com um único modelo principal impede isolar o efeito das famílias de modelos. A menor duração de B inclui entregas truncadas. Dividir custo por entrega válida é indefinido quando não há acertos, mesmo que o gasto seja baixo.
 
-**Limites da revisão.** Uma nova sessão Claude pode recalcular resultados e contestar interpretações, mas é da mesma família dos participantes. Pode compartilhar vieses sobre o que conta como boa coordenação ou tender a explicar falhas do modelo pelo ambiente. Qualquer crítica deve ser julgada pelos arquivos citados. Uma auditoria humana independente continuaria útil.
+**Limites da revisão.** O operador e autor do juiz foi Codex, da OpenAI, concorrente da Anthropic. O revisor foi Claude Opus 5.6, da Anthropic, com o mesmo identificador de modelo dos participantes principais. A sessão de revisão foi independente, mas não o fornecedor. Pode compartilhar vieses sobre o que conta como boa coordenação ou tender a explicar falhas do modelo pelo ambiente. Qualquer crítica deve ser julgada pelos arquivos citados. Uma auditoria humana independente continuaria útil.
 
 ## Recomendações e perguntas para o próximo estudo
 
@@ -388,6 +444,8 @@ Para uma equipe que precisa entregar hoje, a primeira verificação deve ser uma
 | O problema é delegar ou trocar de modelo? | Gerente com auxiliares do mesmo modelo e com auxiliares menores | Mesma tarefa, regras de edição e espera. Comparar taxa de entrega e custo total |
 | C optaria por delegar em outro domínio? | Tarefas com módulos realmente independentes e outras com integração intensa | Sortear ordem dentro de blocos, registrar a decisão antes da implementação e reportar também a condição atribuída |
 | A escala é estável fora desta prova? | Cargas reservadas e pesos definidos por outro avaliador | Fixar antes das sessões a margem, as exclusões, o orçamento, o tamanho amostral e o plano de incerteza |
+
+A recomendação de testar a compilação sob 1 GiB vale também para A e C. Não encontrei demonstração nos comandos auditados de que os participantes tenham reproduzido esse limite antes de entregar. O enunciado dizia “Contêiner do avaliador com 1 GiB”. Uma réplica deve dizer expressamente que o limite vale também durante a compilação. O contrato histórico permanece inalterado.
 
 A decisão mais informativa seria testar primeiro a espera e a integração. Só assim se distingue uma vantagem de capacidade de uma vantagem de conseguir terminar o trabalho no ambiente disponível.
 

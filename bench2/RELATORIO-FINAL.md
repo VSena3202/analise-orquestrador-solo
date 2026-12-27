@@ -2,7 +2,7 @@
 
 [Relatório completo, histórico e diagnóstico das falhas](RELATORIO-COMPLETO.md)
 
-**Nesta tarefa Nim, exigir delegação reduziu tempo e custo por tentativa, mas nenhuma das três entregas passou dentro dos limites, enquanto o trabalho solo e a delegação livre tiveram três acertos cada e a comparação entre eles foi inconclusiva.**
+**Nesta configuração, as três sessões do gerente sofreram um corte interno de espera que não constava do protocolo. Nenhuma entrega passou. Solo e livre tiveram três acertos cada e a comparação entre eles foi inconclusiva.**
 
 ## O que foi comparado
 
@@ -34,14 +34,20 @@ As linhas estão na ordem de realização. Tempo é do primeiro evento do CLI ao
 | A3 | 89,4891 | válida | 9,7792 | 64min50s | 0 |
 | B3 | 0 | memória na compilação | 5,1723 | 23min45s | 8 |
 
+### Correção após a revisão
+
+O CLI encerrou tarefas de fundo dez minutos depois do último turno. Esse limite interno não constava da tarefa. Das [23 chamadas principais de B](dados/tabelas/delegacoes.csv), 22 foram assíncronas. O [aviso do CLI](dados/principal/logs/B2.err) indicava que a espera interna poderia ser ilimitada com `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`. Não se aplicou essa mudança durante o estudo. O máximo externo de 90 minutos continuou valendo. A configuração de ferramentas, a concorrência, o modo de lançamento e a espera impedem atribuir o resultado ao ato de delegar isoladamente.
+
+Corrigimos a contagem descritiva de turnos somando num_turns dos segmentos, em vez de usar apenas o último. B1 passou de 7 para 23 e B3 de 2 para 12. O custo continua vindo só do último resultado cumulativo. O [relatório completo](RELATORIO-COMPLETO.md) distingue a interrupção do OOM e detalha os controles exploratórios. Notas, tempo, custo e regra de comparação permanecem iguais.
+
 ### Medianas e intervalos observados
 
 Cada célula resume **três sessões** pela mediana e pelos extremos [mínimo, máximo]. Esses extremos não são intervalos de confiança.
 
-| Variante | Válidas | Nota | US$ | Tempo em minutos | Delegações | Turnos do CLI |
+| Variante | Válidas | Nota | US$ | Tempo em minutos | Delegações | Turnos somados |
 |---|---:|---:|---:|---:|---:|---:|
 | A | 3/3 | 89,1629 [88,6908, 89,4891] | 10,05 [9,78, 10,35] | 64,84 [63,14, 71,25] | 0 [0, 0] | 68 [63, 77] |
-| B | 0/3 | 0 [0, 0] | 5,17 [5,07, 7,88] | 27,76 [23,74, 62,04] | 8 [6, 9] | 7 [2, 8] |
+| B | 0/3 | 0 [0, 0] | 5,17 [5,07, 7,88] | 27,76 [23,74, 62,04] | 8 [6, 9] | 12 [8, 23] |
 | C | 3/3 | 87,4453 [69,1373, 88,7574] | 10,09 [8,47, 10,46] | 57,21 [52,05, 77,28] | 0 [0, 0] | 63 [56, 78] |
 
 ### Comparações planejadas
@@ -58,7 +64,7 @@ Cada diferença subtrai a segunda variante da primeira. A coluna de medianas usa
 - **A e B** ficaram além da margem. A maior mediana de A custou mais. Pela regra planejada, o custo adicional foi de US$ 0,0547 por ponto, dividindo a diferença de custos medianos pela diferença de notas medianas.
 - **B e C** também ficaram além da margem. C custou US$ 0,0562 a mais por ponto adicional frente a B. Esses dois pares envolvem uma troca entre custo e nota. Não se declara vencedor simultâneo nos dois critérios.
 
-H1 previa vantagem superior a três pontos de B sobre A e observamos o contrário. H2 acertou a proximidade das notas de C e A, mas C não reduziu o custo mediano. H3 previa maior duração de B. O tempo observado foi menor, com trabalho interrompido nas três rodadas. Duração total não isola tempo de coordenação.
+H1 previa vantagem superior a três pontos de B sobre A e observamos o contrário. H2 acertou a proximidade das notas de C e A, mas C não reduziu o custo mediano. H3 previa maior duração de B. O contraste de duração observado tem sinal oposto. Como o CLI interrompeu tarefas nas três sessões, não se pode avaliar a previsão sobre a duração até concluir todo o trabalho ou isolar o custo de coordenação. Os gastos e tempos menores até o encerramento não demonstram economia para produzir uma solução válida.
 
 ### Desempenho entre as entregas corretas
 
@@ -111,7 +117,7 @@ C teve o menor custo médio por entrega válida, embora o custo mediano tenha si
 
 B delegou 23 vezes, 20 para Sonnet e três para Haiku. Sonnet recebeu a base, os algoritmos e revisões. Haiku recebeu os testes. As chamadas Bash do gerente incluíram sondagens temporárias do ambiente em B2 e B3. Não encontrei edição dos arquivos entregues pelo gerente, substituição de modelo ou desvio da linguagem na aplicação. Como no piloto 2, aceitei os pragmas em Nim e as declarações de intrínsecos e de interfaces do sistema. O custo isolado do retrabalho é desconhecido.
 
-O CLI registrou que encerrou tarefas de fundo dez minutos após o último turno em [B1](dados/principal/logs/B1.err), [B2](dados/principal/logs/B2.err) e [B3](dados/principal/logs/B3.err). Ficaram interrompidas duas revisões em B1, quatro frentes de implementação em B2 e seis tarefas de agentes em B3. A instrução de aguardar todos os agentes não foi cumprida na prática. O encerramento ocorreu antes dos 90 minutos e dos US$ 15. Isso ajuda a entender por que B gastou menos tempo e dinheiro. Não sabemos o resultado que teria obtido se todas as tarefas terminassem.
+O CLI registrou que encerrou tarefas de fundo dez minutos após o último turno em [B1](dados/principal/logs/B1.err), [B2](dados/principal/logs/B2.err) e [B3](dados/principal/logs/B3.err). Ficaram interrompidas duas revisões em B1, quatro frentes de implementação em B2 e seis tarefas de agentes em B3. A espera pelo fim de todas as tarefas não se concretizou. O próprio retorno da ferramenta sugeria responder enquanto os agentes trabalhavam. O encerramento ocorreu antes dos 90 minutos e dos US$ 15. Isso ajuda a entender por que B gastou menos tempo e dinheiro. Não sabemos o resultado que teria obtido se todas as tarefas terminassem.
 
 Nas sete sessões em que o juiz pôde inferir as duas escolhas, incluindo B2, houve sete empates arredondados para cima e sete bordas replicadas em Sobel. Os seis README de A e C explicitaram ambas as decisões. B não entregou README em nenhuma sessão. Os testes de B registram as escolhas em fórmulas ou comentários. B1 e B3 ficaram sem comportamento observável no julgamento principal. As recompilações exploratórias confirmaram as mesmas convenções. Não identifiquei contradições. Nenhuma dessas decisões recebeu pontos adicionais.
 
@@ -138,7 +144,7 @@ Há três observações por condição, uma tarefa, uma imagem e uma combinaçã
 
 A comparação de B com A combina a divisão de trabalho, modelos menores, gestão, memória e o encerramento de tarefas pelo CLI. Não permite separar esses efeitos. Como C sempre trabalhou sozinho, não há observação de delegação voluntária efetiva. Também não há base para generalizar o resultado a outras tarefas ou afirmar que delegar sempre piora o código.
 
-**Para repetir esta tarefa no mesmo ambiente, eu usaria A.** Entregou nas três sessões e teve a faixa de notas mais estreita. É uma recomendação operacional pela regularidade observada. Pelo critério pré-registrado, A e C continuam empatadas. Antes de adotar B, vale testar em outro protocolo se aguardar os subagentes e validar a compilação no mesmo limite do juiz melhora a taxa de entrega.
+**Se a prioridade é entregar neste ambiente, usaria execução direta, sem exigir delegação.** A e C trabalharam diretamente em todas as sessões. A amplitude menor em A depende muito de C3 e não é critério pré-registrado de desempate. Não há base para preferir A a C. Para comparar delegação sem esse corte, é preciso um novo ensaio com espera e integração controladas.
 
 ## Reprodução
 

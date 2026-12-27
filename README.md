@@ -1,6 +1,6 @@
 # Benchmark 2 · Trabalhar sozinho ou delegar?
 
-Em nove sessões de programação Nim, o Opus 5.6 entregou três soluções válidas trabalhando sozinho e outras três quando pôde escolher. Nessa segunda condição, nunca delegou. Como gerente obrigatório de Sonnet e Haiku, gastou menos por tentativa, mas as três entregas falharam no ambiente previsto.
+Em nove sessões de programação Nim, o Opus 5.6 entregou três soluções válidas trabalhando sozinho e outras três quando pôde escolher. Nessa segunda condição, nunca delegou. Como gerente obrigatório de Sonnet e Haiku, registrou menor gasto até o encerramento, mas as três entregas falharam. Um limite interno de espera do CLI, ausente do protocolo, interrompeu tarefas nas três sessões. Não se demonstrou economia para concluir o trabalho.
 
 | Estratégia | Entregas válidas | Nota mediana / 100 | Custo mediano | Tempo mediano |
 |---|---:|---:|---:|---:|
