@@ -1,0 +1,56 @@
+{
+  "score": 0,
+  "cases": {
+    "empty": "ok",
+    "example": "op=5 quadro=1 pixel=3 políticas=[None]",
+    "rounding": "ok",
+    "border": "ok",
+    "1-single": "ok",
+    "1-thin": "ok",
+    "1-constant": "ok",
+    "1-strides": "ok",
+    "1-repeat": "ok",
+    "1-varied": "ok",
+    "2-single": "ok",
+    "2-thin": "ok",
+    "2-constant": "ok",
+    "2-strides": "ok",
+    "2-repeat": "ok",
+    "2-varied": "ok",
+    "3-single": "ok",
+    "3-thin": "ok",
+    "3-constant": "ok",
+    "3-strides": "ok",
+    "3-repeat": "ok",
+    "3-varied": "ok",
+    "4-single": "ok",
+    "4-thin": "ok",
+    "4-constant": "ok",
+    "4-strides": "ok",
+    "4-repeat": "ok",
+    "4-varied": "ok",
+    "5-single": "ok",
+    "5-thin": "ok",
+    "5-constant": "ok",
+    "5-strides": "op=5 quadro=3 pixel=0 políticas=[None]",
+    "5-repeat": "ok",
+    "5-varied": "ok",
+    "predictors": "ok",
+    "mean-no-intermediate-rounding": "ok",
+    "border-degenerate": "ok",
+    "contrast-expiry": "ok",
+    "distance-saturation": "op=5 quadro=2 pixel=1502 políticas=[None]",
+    "mixed-64": "ok",
+    "large-axis": "ok",
+    "max-batch": "ok"
+  },
+  "profiles": [],
+  "policies": {
+    "2": [
+      "up"
+    ],
+    "3": [
+      "replicate"
+    ]
+  }
+}
